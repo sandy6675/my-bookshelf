@@ -920,12 +920,36 @@ function coverHtml(b, cls) {
   if (!src) return '<div class="cover ' + (cls || '') + '">' + ph + '</div>';
   var fallback = (!local && b.cover && safeImgUrl(b.coverUrl)) ? safeImgUrl(b.coverUrl) : '';
   return '<div class="cover ' + (cls || '') + '"><img loading="lazy" alt="" src="' + esc(src) + '"' +
+    ' data-cover="' + esc(!local && b.cover ? b.cover : '') + '"' +
     ' data-fallback="' + esc(fallback) + '" data-ph="' + esc(b.title || '（无书名）') + '"></div>';
 }
-/* 封面 404（比如刚导入、Pages 还没部署完）→ 退 coverUrl → 再不行显示书名块 */
+/* 封面：仓库 covers/ 实文件优先；没有时（如分支直部署、无 Actions 解码）
+   懒加载 assets/covers.b64.json 打包封面；再退 coverUrl；最后书名块。 */
+var _coverBundle = null;
+function loadCoverBundle() {
+  if (!_coverBundle) {
+    _coverBundle = fetch('assets/covers.b64.json').then(function (r) {
+      return r.ok ? r.json() : {};
+    }).catch(function () { return {}; });
+  }
+  return _coverBundle;
+}
 document.addEventListener('error', function (e) {
   var img = e.target;
   if (!img || img.tagName !== 'IMG' || !img.closest || !img.closest('.cover')) return;
+  if (img.dataset.cover) {
+    var key = img.dataset.cover; img.dataset.cover = '';
+    loadCoverBundle().then(function (bundle) {
+      var b64 = bundle[key] || bundle[key.split('/').pop()];
+      if (b64 && img.isConnected) {
+        if (typeof b64 === 'object') b64 = b64.base64 || b64.content || '';
+        img.src = 'data:image/jpeg;base64,' + b64;
+      } else if (img.isConnected) {
+        img.dispatchEvent(new Event('error'));
+      }
+    });
+    return;
+  }
   if (img.dataset.fallback) { img.src = img.dataset.fallback; img.dataset.fallback = ''; return; }
   var box = img.closest('.cover');
   box.innerHTML = '<span class="ph">' + esc(img.dataset.ph || '') + '</span>';
