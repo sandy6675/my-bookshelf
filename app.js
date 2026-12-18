@@ -68,6 +68,21 @@ if (t.length === 10 && isbn10Valid(t)) return isbn10To13(t);
 return '';
 }
 function isBookEan(s) { return /^97[89]\d{10}$/.test(s || '') && isbn13Valid(s);}
+/* 前端查不到中文书目时，扫到的 ISBN 本身就够入库：书名先用占位，
+* pendingEnrichment=true，Muse 事后补全书目并查重合并。占位书名不是
+* 真书名，查重时绝不拿它做同名/子串比对（多本待补全会互相误报）。 */
+function pendingIsbnTitle(isbn) { return '待补全 ISBN ' + cleanIsbn(isbn); }
+function isPendingIsbnTitle(title) {
+  return /^待补全 ISBN 97[89]\d{10}$/.test(String(title == null ? '' : title).trim());
+}
+/* 保存时的书名口径：有真书名用真书名；书名空/还是旧占位但有合法 ISBN，
+* 用（按当前 ISBN 重新生成的）占位书名；两者都无返回 null，表单拦下。 */
+function titleForSave(title, isbn) {
+  var t = String(title == null ? '' : title).trim(), code = cleanIsbn(isbn);
+  if (t && !isPendingIsbnTitle(t)) return { title: t, placeholder: false };
+  if (code) return { title: pendingIsbnTitle(code), placeholder: true };
+  return null;
+}
 
 /* 书名+作者规范化（去重用）：全角转半角、去标点空白、去常见著译后缀、小写 */
 function normalizeText(s) {
@@ -573,14 +588,16 @@ function dupPersonMatch(listA, listB) {
 function findDuplicateCandidates(cand, books) {
   var candType = cand && cand.type === 'ebook' ? 'ebook' : 'physical';
   var candIsbn = cleanIsbn(cand && cand.isbn);
-  var A = duplicateTitleForms(cand && cand.title);
+  // 无书名/占位书名时只按 ISBN 查重（书名形态留空，卷次等也不猜）
+  var candTitle = cand && cand.title && !isPendingIsbnTitle(cand.title) ? cand.title : '';
+  var A = duplicateTitleForms(candTitle);
   var peopleA = dupPeople(cand || {});
   var sameType = [], otherType = [];
   (books || []).forEach(function (b) {
     if (cand && cand.id && +cand.id === +b.id) return; // 自己（编辑时复用也不误报）
     var isbnHit = !!(candIsbn && cleanIsbn(b.isbn) === candIsbn);
-    var B = duplicateTitleForms(b.title);
-    var tm = dupTitleMatch(A, B);
+    var B = duplicateTitleForms(isPendingIsbnTitle(b.title) ? '' : b.title);
+    var tm = candTitle && B.full ? dupTitleMatch(A, B) : null;
     if (!isbnHit && !tm) return;
     var reasons = [], score = 0;
     if (isbnHit) { score += 1000; reasons.push('ISBN 完全相同（' + candIsbn + '）'); }
@@ -746,7 +763,9 @@ parseOpf: parseOpf, parseEpubBuffer: parseEpubBuffer, parseMobiBuffer: parseMobi
 titleFromFilename: titleFromFilename, findMatch: findMatch,
 classifyImport: classifyImport, mergeBatch: mergeBatch,
 normalizeDuplicateText: dupNormalize, duplicateTitleForms: duplicateTitleForms,
-findDuplicateCandidates: findDuplicateCandidates, mergeIntoExisting: mergeIntoExisting,
+findDuplicateCandidates: findDuplicateCandidates,
+pendingIsbnTitle: pendingIsbnTitle, isPendingIsbnTitle: isPendingIsbnTitle,
+titleForSave: titleForSave, mergeIntoExisting: mergeIntoExisting,
 applyDuplicateDecision: applyDuplicateDecision,
 decodeEan13: decodeEan13, decodeEan13Multi: decodeEan13Multi, rotateLum: rotateLum
 };
@@ -1441,7 +1460,10 @@ function startIsbnBook(isbn, type, msgEl) {
         ' 本同名/相似的' + (type === 'ebook' ? '电子书' : '实体书') + '（如《' +
         (found.sameType[0].book.title || '') + '》），保存时会弹窗确认，别重复入。' : '') +
       (other ? '注意：' + (other.type === 'ebook' ? '电子书' : '实体书') + '已有《' + (other.title || '') + '》。' : '') +
-      (r.missing.length ? '还缺：' + r.missing.join('、') + '——已标「待 Muse 补全」，你也可以现在手填，填全后把那个勾去掉。'
+      (r.missing.length ? '还缺：' + r.missing.join('、') + '——已标「待 Muse 补全」。' +
+          (!b.title ? '查不到书名也没关系：书名空着直接点「保存到 GitHub」即可，会先以「' +
+             pendingIsbnTitle(isbn) + '」入库，Muse 事后补全书目并查重合并；保存前这里只按 ISBN 查重。'
+           : '你也可以现在手填，填全后把那个勾去掉。')
                         : '主要字段齐了，核对一下再保存。');
     go({ name: 'form', book: b, isNew: true, info: info });
   });
@@ -1546,7 +1568,7 @@ function renderForm(v) {
   if (v.info) h += '<div class="notice">' + esc(v.info) + '</div>';
   h += '<div class="card">';
   if (b.cover || b.coverUrl) h += '<div style="width:96px;margin-bottom:8px">' + coverHtml(b) + '</div>';
-  h += f('书名 *', 'title', b.title);
+  h += f('书名 *（有 ISBN 可留空，直接保存，Muse 事后补全）', 'title', b.title);
   h += '<div class="row">' + f('作者', 'author', b.author) + f('译者', 'translator', b.translator) + '</div>';
   h += '<div class="row">' + f('出版社', 'publisher', b.publisher) +
     f('出版年份', 'publishYear', b.publishYear, 'inputmode="numeric"') + '</div>';
@@ -1586,17 +1608,18 @@ function renderForm(v) {
     var g = function (id) { var e = document.getElementById('f-' + id); return e ? e.value.trim() : ''; };
     var num = function (id) { var s = g(id); return s === '' ? null : (isNaN(+s) ? null : +s); };
     var msg = document.getElementById('f-msg');
-    if (!g('title')) { msg.textContent = '书名必填。'; return; }
     var isbnRaw = g('isbn'), isbn = isbnRaw ? cleanIsbn(isbnRaw) : '';
     if (isbnRaw && !isbn) { msg.textContent = 'ISBN 校验位不对，核对一下；没有 ISBN 就留空。'; return; }
+    var titleInfo = titleForSave(g('title'), isbn);
+    if (!titleInfo) { msg.textContent = '书名必填；扫码或填了 ISBN 的话，书名可以空着直接保存，Muse 事后补全。'; return; }
     var out = Object.assign({}, b, {
-      title: g('title'), author: g('author'), translator: g('translator'),
+      title: titleInfo.title, author: g('author'), translator: g('translator'),
       publisher: g('publisher'), publishYear: num('publishYear'), isbn: isbn,
       pages: num('pages'), source: g('source'), purchaseDate: g('purchaseDate'),
       purchasePriceYuan: num('purchasePriceYuan'), status: g('status'),
       rating: num('rating'), coverUrl: g('coverUrl'), cover: g('cover'),
       remark: g('remark'),
-      pendingEnrichment: document.getElementById('f-pending').checked,
+      pendingEnrichment: titleInfo.placeholder || document.getElementById('f-pending').checked,
       editionConfirmed: document.getElementById('f-edition').checked,
       notes: b.notes || [], updatedAt: nowIso()
     });

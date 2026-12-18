@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T14:35:02.220035Z",
+ "updatedAt": "2026-12-18T08:33:01Z",
  "books": [
   {
    "id": 1,
@@ -2753,8 +2753,8 @@
    "author": "沐言非",
    "publisher": "中国华侨出版社",
    "publishYear": 2014,
-   "isbn": "",
-   "pages": null,
+   "isbn": "9787511341860",
+   "pages": 371,
    "cover": "covers/99.jpg",
    "coverUrl": "",
    "source": "多抓鱼",
@@ -2769,10 +2769,10 @@
    "editionConfirmed": true,
    "pendingEnrichment": false,
    "notes": [],
-   "pageCount": null,
+   "pageCount": 371,
    "noteCount": 0,
    "createdAt": "2026-12-17T02:30:43.774000Z",
-   "updatedAt": "2026-12-17T08:36:49.773000Z"
+   "updatedAt": "2026-12-18T08:33:01Z"
   },
   {
    "id": 100,
