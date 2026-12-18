@@ -39,9 +39,17 @@ input[type=search],input[type=text],input[type=number],input[type=date],input[ty
 input[type=url],select,textarea{background:var(--card);border:1px solid var(--line);
   border-radius:10px;padding:9px 11px;width:100%}
 .toolbar select{width:auto}
-.toolbar .scan-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-  min-height:44px;padding:7px 14px;font-size:16px;white-space:nowrap}
-.toolbar input[type=search]{min-height:44px}
+.toolbar .scan-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  min-height:48px;min-width:108px;justify-content:center;padding:8px 16px;
+  font-size:17px;font-weight:700;white-space:nowrap}
+.toolbar input[type=search]{min-height:48px}
+/* 手机：第一行只放搜索框+扫码键（扫码完整可见、好点），排序换到第二行右侧 */
+@media(max-width:560px){
+  .toolbar{flex-wrap:wrap}
+  .toolbar input[type=search]{flex:1 1 200px}
+  .toolbar .scan-btn{order:2}
+  .toolbar select{order:3;margin-left:auto;min-height:38px;padding:5px 9px}
+}
 .actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .countline{color:var(--muted);font-size:13px;margin:4px 2px 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
