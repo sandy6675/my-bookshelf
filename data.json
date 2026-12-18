@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T08:43:41.187246Z",
+  "updatedAt": "2026-12-18T13:59:28.897343Z",
   "books": [
     {
       "id": 1,
@@ -28,7 +28,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:17:00.063000Z",
-      "updatedAt": "2026-12-17T08:32:54.629000Z"
+      "updatedAt": "2026-12-17T08:32:54.629000Z",
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "科普·百科",
+      "tags": [
+        "自然",
+        "环境"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 2,
@@ -56,7 +66,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.471000Z",
-      "updatedAt": "2026-12-17T08:32:49.569000Z"
+      "updatedAt": "2026-12-17T08:32:49.569000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 3,
@@ -84,7 +103,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.503000Z",
-      "updatedAt": "2026-12-17T08:32:56.038000Z"
+      "updatedAt": "2026-12-17T08:32:56.038000Z",
+      "nationality": "中国",
+      "era": "近世（1500–1799）",
+      "category": "中国古典",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 4,
@@ -112,7 +140,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.516000Z",
-      "updatedAt": "2026-12-17T08:33:36.383000Z"
+      "updatedAt": "2026-12-17T08:33:36.383000Z",
+      "nationality": "法国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "寓言"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 5,
@@ -140,7 +178,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.529000Z",
-      "updatedAt": "2026-12-17T08:33:36.336000Z"
+      "updatedAt": "2026-12-17T08:33:36.336000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 6,
@@ -168,7 +216,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.542000Z",
-      "updatedAt": "2026-12-17T08:33:36.161000Z"
+      "updatedAt": "2026-12-17T08:33:36.161000Z",
+      "nationality": "英国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 7,
@@ -196,7 +253,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.554000Z",
-      "updatedAt": "2026-12-17T08:33:36.101000Z"
+      "updatedAt": "2026-12-17T08:33:36.101000Z",
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 8,
@@ -224,7 +290,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.567000Z",
-      "updatedAt": "2026-12-17T08:33:36.187000Z"
+      "updatedAt": "2026-12-17T08:33:36.187000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 9,
@@ -252,7 +327,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.580000Z",
-      "updatedAt": "2026-12-17T08:33:36.320000Z"
+      "updatedAt": "2026-12-17T08:33:36.320000Z",
+      "nationality": "日本",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 10,
@@ -280,7 +364,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.592000Z",
-      "updatedAt": "2026-12-17T08:33:36.421000Z"
+      "updatedAt": "2026-12-17T08:33:36.421000Z",
+      "nationality": "俄国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 11,
@@ -308,7 +401,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.605000Z",
-      "updatedAt": "2026-12-17T08:33:36.234000Z"
+      "updatedAt": "2026-12-17T08:33:36.234000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "诸子"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 12,
@@ -336,7 +440,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.619000Z",
-      "updatedAt": "2026-12-17T08:33:36.274000Z"
+      "updatedAt": "2026-12-17T08:33:36.274000Z",
+      "nationality": "法国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 13,
@@ -364,7 +477,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.630000Z",
-      "updatedAt": "2026-12-17T08:36:45.284000Z"
+      "updatedAt": "2026-12-17T08:36:45.284000Z",
+      "nationality": "英国",
+      "era": "20世纪下半",
+      "category": "传记·回忆",
+      "tags": [
+        "自然",
+        "希腊"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 14,
@@ -392,7 +516,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.644000Z",
-      "updatedAt": "2026-12-17T08:36:45.361000Z"
+      "updatedAt": "2026-12-17T08:36:45.361000Z",
+      "nationality": "以色列",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 15,
@@ -420,7 +551,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.656000Z",
-      "updatedAt": "2026-12-17T08:36:45.438000Z"
+      "updatedAt": "2026-12-17T08:36:45.438000Z",
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 16,
@@ -448,7 +588,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.668000Z",
-      "updatedAt": "2026-12-17T08:36:45.524000Z"
+      "updatedAt": "2026-12-17T08:36:45.524000Z",
+      "nationality": "英国",
+      "era": "20世纪下半",
+      "category": "传记·回忆",
+      "tags": [
+        "自然",
+        "希腊"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 17,
@@ -476,7 +627,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.680000Z",
-      "updatedAt": "2026-12-17T08:36:45.609000Z"
+      "updatedAt": "2026-12-17T08:36:45.609000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 18,
@@ -504,7 +664,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.694000Z",
-      "updatedAt": "2026-12-17T08:36:45.703000Z"
+      "updatedAt": "2026-12-17T08:36:45.703000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "戏剧"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 19,
@@ -532,7 +701,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.706000Z",
-      "updatedAt": "2026-12-17T08:36:45.841000Z"
+      "updatedAt": "2026-12-17T08:36:45.841000Z",
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 20,
@@ -560,7 +738,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.719000Z",
-      "updatedAt": "2026-12-17T08:36:45.903000Z"
+      "updatedAt": "2026-12-17T08:36:45.903000Z",
+      "nationality": "英国",
+      "era": "20世纪上半",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 21,
@@ -588,7 +773,19 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.732000Z",
-      "updatedAt": "2026-12-17T08:36:45.962000Z"
+      "updatedAt": "2026-12-17T08:36:45.962000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "冒险",
+        "凡尔纳",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 22,
@@ -616,7 +813,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.744000Z",
-      "updatedAt": "2026-12-17T08:36:46.022000Z"
+      "updatedAt": "2026-12-17T08:36:46.022000Z",
+      "nationality": "土耳其",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 23,
@@ -644,7 +848,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.756000Z",
-      "updatedAt": "2026-12-17T08:36:46.071000Z"
+      "updatedAt": "2026-12-17T08:36:46.071000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 24,
@@ -672,7 +885,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.768000Z",
-      "updatedAt": "2026-12-17T08:36:46.120000Z"
+      "updatedAt": "2026-12-17T08:36:46.120000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 25,
@@ -700,7 +922,19 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.780000Z",
-      "updatedAt": "2026-12-17T08:36:46.170000Z"
+      "updatedAt": "2026-12-17T08:36:46.170000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "冒险",
+        "凡尔纳",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 26,
@@ -728,7 +962,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.792000Z",
-      "updatedAt": "2026-12-17T08:36:46.229000Z"
+      "updatedAt": "2026-12-17T08:36:46.229000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 27,
@@ -756,7 +999,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.805000Z",
-      "updatedAt": "2026-12-17T08:36:46.270000Z"
+      "updatedAt": "2026-12-17T08:36:46.270000Z",
+      "nationality": "法国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 28,
@@ -784,7 +1036,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.817000Z",
-      "updatedAt": "2026-12-17T08:36:46.325000Z"
+      "updatedAt": "2026-12-17T08:36:46.325000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 29,
@@ -812,7 +1073,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.829000Z",
-      "updatedAt": "2026-12-17T08:36:46.368000Z"
+      "updatedAt": "2026-12-17T08:36:46.368000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 30,
@@ -840,7 +1110,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.841000Z",
-      "updatedAt": "2026-12-17T08:36:46.409000Z"
+      "updatedAt": "2026-12-17T08:36:46.409000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 31,
@@ -868,7 +1147,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.853000Z",
-      "updatedAt": "2026-12-17T08:36:46.451000Z"
+      "updatedAt": "2026-12-17T08:36:46.451000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 32,
@@ -896,7 +1184,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.866000Z",
-      "updatedAt": "2026-12-17T08:36:46.545000Z"
+      "updatedAt": "2026-12-17T08:36:46.545000Z",
+      "nationality": "英国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "反乌托邦",
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 33,
@@ -924,7 +1222,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.879000Z",
-      "updatedAt": "2026-12-17T08:36:46.596000Z"
+      "updatedAt": "2026-12-17T08:36:46.596000Z",
+      "nationality": "法国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 34,
@@ -952,7 +1259,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.891000Z",
-      "updatedAt": "2026-12-17T08:36:46.646000Z"
+      "updatedAt": "2026-12-17T08:36:46.646000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "政治"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 35,
@@ -980,7 +1296,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.904000Z",
-      "updatedAt": "2026-12-17T08:36:46.693000Z"
+      "updatedAt": "2026-12-17T08:36:46.693000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 36,
@@ -1008,7 +1333,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.917000Z",
-      "updatedAt": "2026-12-17T08:36:46.744000Z"
+      "updatedAt": "2026-12-17T08:36:46.744000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 37,
@@ -1036,7 +1370,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.930000Z",
-      "updatedAt": "2026-12-17T08:36:46.802000Z"
+      "updatedAt": "2026-12-17T08:36:46.802000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 38,
@@ -1064,7 +1407,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.945000Z",
-      "updatedAt": "2026-12-17T08:36:46.855000Z"
+      "updatedAt": "2026-12-17T08:36:46.855000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 39,
@@ -1092,7 +1444,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.959000Z",
-      "updatedAt": "2026-12-17T08:36:46.904000Z"
+      "updatedAt": "2026-12-17T08:36:46.904000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "诗歌"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 40,
@@ -1120,7 +1483,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.972000Z",
-      "updatedAt": "2026-12-17T08:36:46.946000Z"
+      "updatedAt": "2026-12-17T08:36:46.946000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 41,
@@ -1148,7 +1520,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.985000Z",
-      "updatedAt": "2026-12-17T08:36:46.999000Z"
+      "updatedAt": "2026-12-17T08:36:46.999000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 42,
@@ -1176,7 +1557,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:42.998000Z",
-      "updatedAt": "2026-12-17T08:36:47.047000Z"
+      "updatedAt": "2026-12-17T08:36:47.047000Z",
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "中国现当代文学",
+      "tags": [
+        "鉴赏辞典",
+        "新诗"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 43,
@@ -1204,7 +1596,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.019000Z",
-      "updatedAt": "2026-12-17T08:36:47.100000Z"
+      "updatedAt": "2026-12-17T08:36:47.100000Z",
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "中国现当代文学",
+      "tags": [
+        "鉴赏辞典",
+        "散文"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 44,
@@ -1232,7 +1635,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.032000Z",
-      "updatedAt": "2026-12-17T08:36:47.148000Z"
+      "updatedAt": "2026-12-17T08:36:47.148000Z",
+      "nationality": "土耳其",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 45,
@@ -1260,7 +1672,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.046000Z",
-      "updatedAt": "2026-12-17T08:36:47.201000Z"
+      "updatedAt": "2026-12-17T08:36:47.201000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 46,
@@ -1288,7 +1709,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.060000Z",
-      "updatedAt": "2026-12-17T08:36:47.249000Z"
+      "updatedAt": "2026-12-17T08:36:47.249000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 47,
@@ -1316,7 +1746,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.073000Z",
-      "updatedAt": "2026-12-17T08:36:47.297000Z"
+      "updatedAt": "2026-12-17T08:36:47.297000Z",
+      "nationality": "匈牙利",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 48,
@@ -1344,7 +1783,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.086000Z",
-      "updatedAt": "2026-12-17T08:36:47.346000Z"
+      "updatedAt": "2026-12-17T08:36:47.346000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 49,
@@ -1372,7 +1820,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.098000Z",
-      "updatedAt": "2026-12-17T08:36:47.400000Z"
+      "updatedAt": "2026-12-17T08:36:47.400000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 50,
@@ -1400,7 +1857,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.112000Z",
-      "updatedAt": "2026-12-17T08:36:47.453000Z"
+      "updatedAt": "2026-12-17T08:36:47.453000Z",
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 51,
@@ -1428,7 +1894,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.125000Z",
-      "updatedAt": "2026-12-17T08:36:47.501000Z"
+      "updatedAt": "2026-12-17T08:36:47.501000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "冒险",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 52,
@@ -1456,7 +1933,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.137000Z",
-      "updatedAt": "2026-12-17T08:36:47.545000Z"
+      "updatedAt": "2026-12-17T08:36:47.545000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "诗歌"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 53,
@@ -1484,7 +1970,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.150000Z",
-      "updatedAt": "2026-12-17T08:36:47.604000Z"
+      "updatedAt": "2026-12-17T08:36:47.604000Z",
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 54,
@@ -1512,7 +2007,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.163000Z",
-      "updatedAt": "2026-12-17T08:36:47.654000Z"
+      "updatedAt": "2026-12-17T08:36:47.654000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 55,
@@ -1540,7 +2044,14 @@
       "pageCount": 634,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.176000Z",
-      "updatedAt": "2026-12-17T13:49:58.888981Z"
+      "updatedAt": "2026-12-17T13:49:58.888981Z",
+      "nationality": "法国",
+      "era": "近世（1500–1799）",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 56,
@@ -1568,7 +2079,16 @@
       "pageCount": 206,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.189000Z",
-      "updatedAt": "2026-12-17T13:49:58.888981Z"
+      "updatedAt": "2026-12-17T13:49:58.888981Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 57,
@@ -1596,7 +2116,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.202000Z",
-      "updatedAt": "2026-12-17T08:36:47.811000Z"
+      "updatedAt": "2026-12-17T08:36:47.811000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 58,
@@ -1624,7 +2153,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.215000Z",
-      "updatedAt": "2026-12-17T08:36:47.865000Z"
+      "updatedAt": "2026-12-17T08:36:47.865000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 59,
@@ -1652,7 +2190,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.228000Z",
-      "updatedAt": "2026-12-17T08:36:47.911000Z"
+      "updatedAt": "2026-12-17T08:36:47.911000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 60,
@@ -1680,7 +2227,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.240000Z",
-      "updatedAt": "2026-12-17T08:36:47.960000Z"
+      "updatedAt": "2026-12-17T08:36:47.960000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "诗歌"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 61,
@@ -1708,7 +2264,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.252000Z",
-      "updatedAt": "2026-12-17T08:36:48.011000Z"
+      "updatedAt": "2026-12-17T08:36:48.011000Z",
+      "nationality": "意大利",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 62,
@@ -1736,7 +2301,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.264000Z",
-      "updatedAt": "2026-12-17T08:36:48.061000Z"
+      "updatedAt": "2026-12-17T08:36:48.061000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "宋词"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 63,
@@ -1764,7 +2340,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.276000Z",
-      "updatedAt": "2026-12-17T08:36:48.109000Z"
+      "updatedAt": "2026-12-17T08:36:48.109000Z",
+      "nationality": "奥地利",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 64,
@@ -1792,7 +2377,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.289000Z",
-      "updatedAt": "2026-12-17T08:36:48.160000Z"
+      "updatedAt": "2026-12-17T08:36:48.160000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 65,
@@ -1820,7 +2414,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.310000Z",
-      "updatedAt": "2026-12-17T08:36:48.225000Z"
+      "updatedAt": "2026-12-17T08:36:48.225000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 66,
@@ -1848,7 +2451,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.328000Z",
-      "updatedAt": "2026-12-17T08:36:48.273000Z"
+      "updatedAt": "2026-12-17T08:36:48.273000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 67,
@@ -1876,7 +2488,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.344000Z",
-      "updatedAt": "2026-12-17T08:36:48.319000Z"
+      "updatedAt": "2026-12-17T08:36:48.319000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 68,
@@ -1904,7 +2525,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.357000Z",
-      "updatedAt": "2026-12-17T08:36:48.363000Z"
+      "updatedAt": "2026-12-17T08:36:48.363000Z",
+      "nationality": "德国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "诗剧"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 69,
@@ -1932,7 +2562,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.370000Z",
-      "updatedAt": "2026-12-17T08:36:48.409000Z"
+      "updatedAt": "2026-12-17T08:36:48.409000Z",
+      "nationality": "德国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 70,
@@ -1960,7 +2599,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.382000Z",
-      "updatedAt": "2026-12-17T08:36:48.453000Z"
+      "updatedAt": "2026-12-17T08:36:48.453000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 71,
@@ -1988,7 +2636,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.394000Z",
-      "updatedAt": "2026-12-17T08:36:48.552000Z"
+      "updatedAt": "2026-12-17T08:36:48.552000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "诸子"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 72,
@@ -2016,7 +2675,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.407000Z",
-      "updatedAt": "2026-12-17T08:36:48.597000Z"
+      "updatedAt": "2026-12-17T08:36:48.597000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 73,
@@ -2044,7 +2712,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.419000Z",
-      "updatedAt": "2026-12-17T08:36:48.641000Z"
+      "updatedAt": "2026-12-17T08:36:48.641000Z",
+      "nationality": "奥地利",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 74,
@@ -2072,7 +2749,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.431000Z",
-      "updatedAt": "2026-12-17T08:36:48.686000Z"
+      "updatedAt": "2026-12-17T08:36:48.686000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 75,
@@ -2100,7 +2786,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.443000Z",
-      "updatedAt": "2026-12-17T08:36:48.729000Z"
+      "updatedAt": "2026-12-17T08:36:48.729000Z",
+      "nationality": "德国",
+      "era": "20世纪上半",
+      "category": "传记·回忆",
+      "tags": [
+        "日记"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 76,
@@ -2128,7 +2824,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.456000Z",
-      "updatedAt": "2026-12-17T08:36:48.771000Z"
+      "updatedAt": "2026-12-17T08:36:48.771000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 77,
@@ -2156,7 +2861,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.468000Z",
-      "updatedAt": "2026-12-17T08:36:48.813000Z"
+      "updatedAt": "2026-12-17T08:36:48.813000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 78,
@@ -2184,7 +2898,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.480000Z",
-      "updatedAt": "2026-12-17T08:36:48.856000Z"
+      "updatedAt": "2026-12-17T08:36:48.856000Z",
+      "nationality": "美国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 79,
@@ -2212,7 +2935,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.493000Z",
-      "updatedAt": "2026-12-17T08:36:48.900000Z"
+      "updatedAt": "2026-12-17T08:36:48.900000Z",
+      "nationality": "德国",
+      "era": "19世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "哲学"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 80,
@@ -2240,7 +2972,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.512000Z",
-      "updatedAt": "2026-12-17T08:36:48.942000Z"
+      "updatedAt": "2026-12-17T08:36:48.942000Z",
+      "nationality": "阿拉伯",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "民间故事"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 81,
@@ -2268,7 +3010,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.539000Z",
-      "updatedAt": "2026-12-17T08:36:48.983000Z"
+      "updatedAt": "2026-12-17T08:36:48.983000Z",
+      "nationality": "古希腊",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "戏剧"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 82,
@@ -2296,7 +3048,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.556000Z",
-      "updatedAt": "2026-12-17T08:36:49.033000Z"
+      "updatedAt": "2026-12-17T08:36:49.033000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 83,
@@ -2324,7 +3085,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.568000Z",
-      "updatedAt": "2026-12-17T08:36:49.076000Z"
+      "updatedAt": "2026-12-17T08:36:49.076000Z",
+      "nationality": "奥地利",
+      "era": "20世纪上半",
+      "category": "哲学·思想",
+      "tags": [
+        "心理学"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 84,
@@ -2352,7 +3122,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.581000Z",
-      "updatedAt": "2026-12-17T08:36:49.118000Z"
+      "updatedAt": "2026-12-17T08:36:49.118000Z",
+      "nationality": "古希腊",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "史诗"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ]
     },
     {
       "id": 85,
@@ -2380,7 +3161,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.593000Z",
-      "updatedAt": "2026-12-17T08:36:49.163000Z"
+      "updatedAt": "2026-12-17T08:36:49.163000Z",
+      "nationality": "意大利",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "长诗"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 86,
@@ -2408,7 +3198,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.607000Z",
-      "updatedAt": "2026-12-17T08:36:49.212000Z"
+      "updatedAt": "2026-12-17T08:36:49.212000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 87,
@@ -2436,7 +3235,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.619000Z",
-      "updatedAt": "2026-12-17T08:36:49.252000Z"
+      "updatedAt": "2026-12-17T08:36:49.252000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 88,
@@ -2464,7 +3272,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.633000Z",
-      "updatedAt": "2026-12-17T08:36:49.293000Z"
+      "updatedAt": "2026-12-17T08:36:49.293000Z",
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 89,
@@ -2492,7 +3307,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.646000Z",
-      "updatedAt": "2026-12-17T08:36:49.333000Z"
+      "updatedAt": "2026-12-17T08:36:49.333000Z",
+      "nationality": "法国",
+      "era": "近世（1500–1799）",
+      "category": "哲学·思想",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 90,
@@ -2520,7 +3342,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.658000Z",
-      "updatedAt": "2026-12-17T08:36:49.376000Z"
+      "updatedAt": "2026-12-17T08:36:49.376000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 91,
@@ -2548,7 +3379,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.671000Z",
-      "updatedAt": "2026-12-17T08:36:49.419000Z"
+      "updatedAt": "2026-12-17T08:36:49.419000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "儿童·青少年",
+      "tags": [],
+      "readers": [
+        "儿童·青少年"
+      ]
     },
     {
       "id": 92,
@@ -2576,7 +3414,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.684000Z",
-      "updatedAt": "2026-12-17T08:36:49.461000Z"
+      "updatedAt": "2026-12-17T08:36:49.461000Z",
+      "nationality": "法国",
+      "era": "近世（1500–1799）",
+      "category": "哲学·思想",
+      "tags": [
+        "随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 93,
@@ -2604,7 +3451,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.696000Z",
-      "updatedAt": "2026-12-17T08:36:49.502000Z"
+      "updatedAt": "2026-12-17T08:36:49.502000Z",
+      "nationality": "英国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 94,
@@ -2632,7 +3488,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.708000Z",
-      "updatedAt": "2026-12-17T08:36:49.544000Z"
+      "updatedAt": "2026-12-17T08:36:49.544000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "散文",
+        "自然"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 95,
@@ -2660,7 +3526,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.721000Z",
-      "updatedAt": "2026-12-17T08:36:49.589000Z"
+      "updatedAt": "2026-12-17T08:36:49.589000Z",
+      "nationality": "英国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "冒险",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 96,
@@ -2688,7 +3565,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.733000Z",
-      "updatedAt": "2026-12-17T08:36:49.644000Z"
+      "updatedAt": "2026-12-17T08:36:49.644000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "哲学·思想",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 97,
@@ -2716,7 +3602,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.746000Z",
-      "updatedAt": "2026-12-17T08:36:49.686000Z"
+      "updatedAt": "2026-12-17T08:36:49.686000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "文字",
+        "工具书"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 98,
@@ -2744,7 +3640,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.759000Z",
-      "updatedAt": "2026-12-17T08:36:49.729000Z"
+      "updatedAt": "2026-12-17T08:36:49.729000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "元曲"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 99,
@@ -2772,7 +3679,17 @@
       "pageCount": 371,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.774000Z",
-      "updatedAt": "2026-12-18T08:33:01Z"
+      "updatedAt": "2026-12-18T08:33:01Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "诗经"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 100,
@@ -2800,7 +3717,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.786000Z",
-      "updatedAt": "2026-12-17T08:36:49.813000Z"
+      "updatedAt": "2026-12-17T08:36:49.813000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "宋词"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 101,
@@ -2828,7 +3756,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:43.799000Z",
-      "updatedAt": "2026-12-17T08:36:49.859000Z"
+      "updatedAt": "2026-12-17T08:36:49.859000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 102,
@@ -2856,7 +3793,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.292000Z",
-      "updatedAt": "2026-12-17T08:36:49.902000Z"
+      "updatedAt": "2026-12-17T08:36:49.902000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "社会·文化·教育",
+      "tags": [
+        "艺术"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 103,
@@ -2884,7 +3830,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.307000Z",
-      "updatedAt": "2026-12-17T08:36:49.943000Z"
+      "updatedAt": "2026-12-17T08:36:49.943000Z",
+      "nationality": "挪威",
+      "era": "20世纪下半",
+      "category": "哲学·思想",
+      "tags": [
+        "哲学小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ]
     },
     {
       "id": 104,
@@ -2912,7 +3869,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.392000Z",
-      "updatedAt": "2026-12-17T08:36:49.985000Z"
+      "updatedAt": "2026-12-17T08:36:49.985000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 105,
@@ -2940,7 +3906,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.430000Z",
-      "updatedAt": "2026-12-17T08:36:50.030000Z"
+      "updatedAt": "2026-12-17T08:36:50.030000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 106,
@@ -2968,7 +3943,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.452000Z",
-      "updatedAt": "2026-12-17T08:36:50.070000Z"
+      "updatedAt": "2026-12-17T08:36:50.070000Z",
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 107,
@@ -2996,7 +3980,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.464000Z",
-      "updatedAt": "2026-12-17T08:33:36.056000Z"
+      "updatedAt": "2026-12-17T08:33:36.056000Z",
+      "nationality": "古罗马",
+      "era": "古代（1500前）",
+      "category": "哲学·思想",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 108,
@@ -3024,7 +4015,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.476000Z",
-      "updatedAt": "2026-12-17T08:36:50.166000Z"
+      "updatedAt": "2026-12-17T08:36:50.166000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "寓言"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 109,
@@ -3052,7 +4053,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.487000Z",
-      "updatedAt": "2026-12-17T08:36:50.209000Z"
+      "updatedAt": "2026-12-17T08:36:50.209000Z",
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 110,
@@ -3080,7 +4090,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.499000Z",
-      "updatedAt": "2026-12-17T08:36:50.251000Z"
+      "updatedAt": "2026-12-17T08:36:50.251000Z",
+      "nationality": "澳大利亚",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 111,
@@ -3108,7 +4127,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.512000Z",
-      "updatedAt": "2026-12-17T08:36:50.292000Z"
+      "updatedAt": "2026-12-17T08:36:50.292000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 112,
@@ -3136,7 +4164,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.525000Z",
-      "updatedAt": "2026-12-17T08:36:50.337000Z"
+      "updatedAt": "2026-12-17T08:36:50.337000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 113,
@@ -3164,7 +4201,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.541000Z",
-      "updatedAt": "2026-12-17T08:36:50.380000Z"
+      "updatedAt": "2026-12-17T08:36:50.380000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "科幻",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 114,
@@ -3192,7 +4240,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.553000Z",
-      "updatedAt": "2026-12-17T08:36:50.424000Z"
+      "updatedAt": "2026-12-17T08:36:50.424000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "科幻",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 115,
@@ -3220,7 +4279,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.565000Z",
-      "updatedAt": "2026-12-17T08:36:50.467000Z"
+      "updatedAt": "2026-12-17T08:36:50.467000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "科幻",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 116,
@@ -3248,7 +4318,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.577000Z",
-      "updatedAt": "2026-12-17T08:36:50.511000Z"
+      "updatedAt": "2026-12-17T08:36:50.511000Z",
+      "nationality": "奥地利",
+      "era": "20世纪上半",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 117,
@@ -3276,7 +4353,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.588000Z",
-      "updatedAt": "2026-12-17T08:36:50.556000Z"
+      "updatedAt": "2026-12-17T08:36:50.556000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 118,
@@ -3304,7 +4390,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.600000Z",
-      "updatedAt": "2026-12-17T08:36:50.604000Z"
+      "updatedAt": "2026-12-17T08:36:50.604000Z",
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 119,
@@ -3332,7 +4427,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.618000Z",
-      "updatedAt": "2026-12-17T08:36:50.648000Z"
+      "updatedAt": "2026-12-17T08:36:50.648000Z",
+      "nationality": "土耳其",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 120,
@@ -3360,7 +4464,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.635000Z",
-      "updatedAt": "2026-12-17T08:36:50.690000Z"
+      "updatedAt": "2026-12-17T08:36:50.690000Z",
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "思维方法"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 121,
@@ -3388,7 +4501,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.647000Z",
-      "updatedAt": "2026-12-17T08:36:50.734000Z"
+      "updatedAt": "2026-12-17T08:36:50.734000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 122,
@@ -3416,7 +4539,16 @@
       "pageCount": 308,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.660000Z",
-      "updatedAt": "2026-12-17T13:49:58.888981Z"
+      "updatedAt": "2026-12-17T13:49:58.888981Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 123,
@@ -3444,7 +4576,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.672000Z",
-      "updatedAt": "2026-12-17T08:36:50.828000Z"
+      "updatedAt": "2026-12-17T08:36:50.828000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "社会·文化·教育",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 124,
@@ -3472,7 +4611,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.686000Z",
-      "updatedAt": "2026-12-17T08:36:50.870000Z"
+      "updatedAt": "2026-12-17T08:36:50.870000Z",
+      "nationality": "阿根廷",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 125,
@@ -3500,7 +4648,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.698000Z",
-      "updatedAt": "2026-12-17T08:36:50.914000Z"
+      "updatedAt": "2026-12-17T08:36:50.914000Z",
+      "nationality": "俄国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 126,
@@ -3528,7 +4685,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.712000Z",
-      "updatedAt": "2026-12-17T08:36:50.966000Z"
+      "updatedAt": "2026-12-17T08:36:50.966000Z",
+      "nationality": "英国",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "故事集"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 127,
@@ -3556,7 +4722,15 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.727000Z",
-      "updatedAt": "2026-12-17T08:36:51.018000Z"
+      "updatedAt": "2026-12-17T08:36:51.018000Z",
+      "nationality": "古希腊",
+      "era": "古代（1500前）",
+      "category": "哲学·思想",
+      "tags": [],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 128,
@@ -3584,7 +4758,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.740000Z",
-      "updatedAt": "2026-12-17T08:36:51.064000Z"
+      "updatedAt": "2026-12-17T08:36:51.064000Z",
+      "nationality": "捷克",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 129,
@@ -3612,7 +4795,15 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.752000Z",
-      "updatedAt": "2026-12-17T08:36:51.106000Z"
+      "updatedAt": "2026-12-17T08:36:51.106000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 130,
@@ -3640,7 +4831,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.765000Z",
-      "updatedAt": "2026-12-17T08:36:51.150000Z"
+      "updatedAt": "2026-12-17T08:36:51.150000Z",
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "短篇小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 131,
@@ -3668,7 +4868,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.777000Z",
-      "updatedAt": "2026-12-17T08:36:51.192000Z"
+      "updatedAt": "2026-12-17T08:36:51.192000Z",
+      "nationality": "中国",
+      "era": "20世纪下半",
+      "category": "哲学·思想",
+      "tags": [
+        "美学"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 132,
@@ -3696,7 +4905,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.789000Z",
-      "updatedAt": "2026-12-17T08:36:51.235000Z"
+      "updatedAt": "2026-12-17T08:36:51.235000Z",
+      "nationality": "美国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "冒险",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 133,
@@ -3724,7 +4944,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.807000Z",
-      "updatedAt": "2026-12-17T08:36:51.279000Z"
+      "updatedAt": "2026-12-17T08:36:51.279000Z",
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "推理",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 134,
@@ -3752,7 +4983,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.819000Z",
-      "updatedAt": "2026-12-17T08:36:51.322000Z"
+      "updatedAt": "2026-12-17T08:36:51.322000Z",
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "古文"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 135,
@@ -3780,7 +5022,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.830000Z",
-      "updatedAt": "2026-12-17T08:36:51.375000Z"
+      "updatedAt": "2026-12-17T08:36:51.375000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 136,
@@ -3808,7 +5060,15 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.843000Z",
-      "updatedAt": "2026-12-17T08:36:51.428000Z"
+      "updatedAt": "2026-12-17T08:36:51.428000Z",
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "儿童·青少年",
+      "tags": [],
+      "readers": [
+        "儿童·青少年",
+        "儿子可读"
+      ]
     },
     {
       "id": 137,
@@ -3836,7 +5096,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.855000Z",
-      "updatedAt": "2026-12-17T08:36:51.476000Z"
+      "updatedAt": "2026-12-17T08:36:51.476000Z",
+      "nationality": "日本",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 138,
@@ -3864,7 +5133,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.869000Z",
-      "updatedAt": "2026-12-17T08:36:51.568000Z"
+      "updatedAt": "2026-12-17T08:36:51.568000Z",
+      "nationality": "法国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 139,
@@ -3892,7 +5170,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.882000Z",
-      "updatedAt": "2026-12-17T08:36:51.620000Z"
+      "updatedAt": "2026-12-17T08:36:51.620000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 140,
@@ -3920,7 +5208,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.893000Z",
-      "updatedAt": "2026-12-17T08:36:51.665000Z"
+      "updatedAt": "2026-12-17T08:36:51.665000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 141,
@@ -3948,7 +5245,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.906000Z",
-      "updatedAt": "2026-12-17T08:36:51.709000Z"
+      "updatedAt": "2026-12-17T08:36:51.709000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 142,
@@ -3976,7 +5282,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.918000Z",
-      "updatedAt": "2026-12-17T08:36:51.752000Z"
+      "updatedAt": "2026-12-17T08:36:51.752000Z",
+      "nationality": "德国",
+      "era": "19世纪",
+      "category": "哲学·思想",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 143,
@@ -4004,7 +5317,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.931000Z",
-      "updatedAt": "2026-12-17T08:36:51.793000Z"
+      "updatedAt": "2026-12-17T08:36:51.793000Z",
+      "nationality": "中国",
+      "era": "古代（1500前）",
+      "category": "中国古典",
+      "tags": [
+        "鉴赏辞典",
+        "唐诗"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 144,
@@ -4032,7 +5356,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.944000Z",
-      "updatedAt": "2026-12-17T08:36:51.840000Z"
+      "updatedAt": "2026-12-17T08:36:51.840000Z",
+      "nationality": "古希腊",
+      "era": "古代（1500前）",
+      "category": "外国文学",
+      "tags": [
+        "史诗"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 145,
@@ -4060,7 +5394,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.956000Z",
-      "updatedAt": "2026-12-17T08:36:51.881000Z"
+      "updatedAt": "2026-12-17T08:36:51.881000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文·随笔"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 146,
@@ -4088,7 +5431,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.968000Z",
-      "updatedAt": "2026-12-17T08:36:51.925000Z"
+      "updatedAt": "2026-12-17T08:36:51.925000Z",
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "儿童·青少年",
+      "tags": [],
+      "readers": [
+        "儿童·青少年"
+      ]
     },
     {
       "id": 147,
@@ -4116,7 +5466,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.980000Z",
-      "updatedAt": "2026-12-17T08:36:51.966000Z"
+      "updatedAt": "2026-12-17T08:36:51.966000Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 148,
@@ -4144,7 +5501,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T02:30:51.992000Z",
-      "updatedAt": "2026-12-17T08:36:52.011000Z"
+      "updatedAt": "2026-12-17T08:36:52.011000Z",
+      "nationality": "英国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "戏剧"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 149,
@@ -4172,7 +5538,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:18.668000Z",
-      "updatedAt": "2026-12-17T08:41:24.032000Z"
+      "updatedAt": "2026-12-17T08:41:24.032000Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "科普·百科",
+      "tags": [
+        "DK",
+        "健康"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 150,
@@ -4200,7 +5576,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:26.085000Z",
-      "updatedAt": "2026-12-17T08:41:35.408000Z"
+      "updatedAt": "2026-12-17T08:41:35.408000Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "科普·百科",
+      "tags": [
+        "DK",
+        "科学史"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 151,
@@ -4228,7 +5615,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:27.703000Z",
-      "updatedAt": "2026-12-17T13:42:06.220000Z"
+      "updatedAt": "2026-12-17T13:42:06.220000Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "DK",
+        "百科"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 152,
@@ -4256,7 +5654,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:29.250000Z",
-      "updatedAt": "2026-12-17T13:41:42.926000Z"
+      "updatedAt": "2026-12-17T13:41:42.926000Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "DK",
+        "百科"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 153,
@@ -4284,7 +5693,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:30.943000Z",
-      "updatedAt": "2026-12-17T13:42:49.154000Z"
+      "updatedAt": "2026-12-17T13:42:49.154000Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "科普·百科",
+      "tags": [
+        "DK",
+        "博物"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读"
+      ]
     },
     {
       "id": 154,
@@ -4312,7 +5732,15 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T08:41:32.546000Z",
-      "updatedAt": "2026-12-17T08:41:49.343000Z"
+      "updatedAt": "2026-12-17T08:41:49.343000Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "中国现当代文学",
+      "tags": [],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 158,
@@ -4340,7 +5768,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "历史",
+      "tags": [
+        "通史"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 159,
@@ -4368,7 +5805,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "儿童·青少年",
+      "tags": [
+        "地图",
+        "人文"
+      ],
+      "readers": [
+        "儿童·青少年",
+        "儿子可读"
+      ]
     },
     {
       "id": 160,
@@ -4396,7 +5844,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "近世（1500–1799）",
+      "category": "中国古典",
+      "tags": [
+        "四大名著",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 161,
@@ -4424,7 +5883,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "近世（1500–1799）",
+      "category": "中国古典",
+      "tags": [
+        "四大名著",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 162,
@@ -4452,7 +5922,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "近世（1500–1799）",
+      "category": "中国古典",
+      "tags": [
+        "四大名著",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 163,
@@ -4480,7 +5961,18 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-18T08:43:41.187246Z"
+      "updatedAt": "2026-12-18T08:43:41.187246Z",
+      "nationality": "中国",
+      "era": "近世（1500–1799）",
+      "category": "中国古典",
+      "tags": [
+        "四大名著",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 164,
@@ -4508,7 +6000,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 165,
@@ -4536,7 +6038,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "历史",
+      "tags": [
+        "通史"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ]
     },
     {
       "id": 166,
@@ -4564,7 +6076,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "家庭教育"
+      ],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 167,
@@ -4592,7 +6113,17 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "儿童·青少年",
+      "tags": [
+        "绘本"
+      ],
+      "readers": [
+        "儿童·青少年",
+        "儿子可读"
+      ]
     },
     {
       "id": 168,
@@ -4620,7 +6151,14 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "中国",
+      "era": "20世纪上半",
+      "category": "传记·回忆",
+      "tags": [],
+      "readers": [
+        "大人"
+      ]
     },
     {
       "id": 169,
@@ -4648,7 +6186,16 @@
       "pageCount": null,
       "noteCount": 0,
       "createdAt": "2026-12-17T14:35:02.220035Z",
-      "updatedAt": "2026-12-17T14:35:02.220035Z"
+      "updatedAt": "2026-12-17T14:35:02.220035Z",
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ]
     }
   ]
 }

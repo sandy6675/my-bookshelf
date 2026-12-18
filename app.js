@@ -791,6 +791,138 @@ if (t) return t;
 return null;
 }
 
+/* ======================= 纯逻辑：分类筛选 / 排序 =======================
+ * 一本一个主类型 + 多标签；年代按原作/内容，不按这版出版年。
+ * 同维度多选是「或」，跨维度是「与」；面板计数按「除本维度外」的
+ * 已选条件重算，所以点任何有计数的标签都不会点出空结果。 */
+var CLASS_CATEGORIES = ['外国文学', '中国现当代文学', '中国古典', '哲学·思想',
+  '传记·回忆', '社会·文化·教育', '儿童·青少年', '科普·百科', '历史'];
+var CLASS_ERAS = ['古代（1500前）', '近世（1500–1799）', '19世纪', '20世纪上半',
+  '20世纪下半', '21世纪', '跨年代选本'];
+var CLASS_NATIONALITIES_MAJOR = ['中国', '英国', '法国', '俄国', '美国', '日本', '德国'];
+var CLASS_NATIONALITIES_OTHER = ['奥地利', '古希腊', '土耳其', '意大利', '西班牙',
+  '以色列', '匈牙利', '阿拉伯', '挪威', '古罗马', '澳大利亚', '阿根廷', '捷克',
+  '哥伦比亚', '印度', '加拿大', '瑞典', '丹麦', '爱尔兰', '韩国'];
+var CLASS_TAGS_COMMON = ['小说', '短篇小说', '散文·随笔', '诗歌', '戏剧', '史诗',
+  '寓言', '冒险', '科幻', '推理', '四大名著', '鉴赏辞典', 'DK', '百科', '自然',
+  '通史', '绘本', '日记', '家庭教育', '工具书'];
+var FILTER_PRESETS = [
+  { id: 'son', label: '儿子可读' }, { id: 'daughter', label: '女儿可读' },
+  { id: 'dk', label: 'DK百科' }, { id: 'jianshang', label: '鉴赏辞典' },
+  { id: 'toscan', label: '待扫码' }
+];
+var FILTER_DIMS = ['category', 'nationality', 'era', 'tags', 'publisher'];
+function emptyFilters() {
+  return { category: [], nationality: [], era: [], tags: [], publisher: [],
+           origin: '', preset: '' };
+}
+function bookFacetValues(b, dim) {
+  b = b || {};
+  if (dim === 'category') return [b.category || '待分类'];
+  if (dim === 'nationality') return [b.nationality || '未标'];
+  if (dim === 'era') return [b.era || '未标'];
+  if (dim === 'publisher') return [b.publisher || '未标出版社'];
+  if (dim === 'tags') return Array.isArray(b.tags) ? b.tags : [];
+  return [];
+}
+function matchesPreset(b, id) {
+  if (!id) return true;
+  var tags = Array.isArray(b.tags) ? b.tags : [];
+  var readers = Array.isArray(b.readers) ? b.readers : [];
+  if (id === 'son') return readers.indexOf('儿子可读') >= 0;
+  if (id === 'daughter') return readers.indexOf('女儿可读') >= 0;
+  if (id === 'dk') return tags.indexOf('DK') >= 0;
+  if (id === 'jianshang') return tags.indexOf('鉴赏辞典') >= 0;
+  if (id === 'toscan') return b.editionConfirmed === false || (!b.cover && !b.coverUrl);
+  return true;
+}
+function matchesFilters(b, f, except) {
+  f = f || emptyFilters();
+  for (var i = 0; i < FILTER_DIMS.length; i++) {
+    var dim = FILTER_DIMS[i];
+    if (dim === except) continue;
+    var sel = f[dim] || [];
+    if (!sel.length) continue;
+    var vals = bookFacetValues(b, dim);
+    if (!sel.some(function (s) { return vals.indexOf(s) >= 0; })) return false;
+  }
+  if (except !== 'origin' && f.origin) {
+    if (f.origin === '中国' && b.nationality !== '中国') return false;
+    if (f.origin === '外国' && (!b.nationality || b.nationality === '中国')) return false;
+  }
+  if (except !== 'preset' && !matchesPreset(b, f.preset)) return false;
+  return true;
+}
+function filterBooks(books, f, except) {
+  return (books || []).filter(function (b) { return matchesFilters(b, f, except); });
+}
+function facetCounts(books, f, dim) {
+  var counts = {};
+  filterBooks(books, f, dim).forEach(function (b) {
+    bookFacetValues(b, dim).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+  });
+  return counts;
+}
+function filtersActive(f) {
+  f = f || emptyFilters();
+  return FILTER_DIMS.some(function (d) { return (f[d] || []).length; }) || !!f.origin || !!f.preset;
+}
+function zhCmp(a, b) { return String(a || '').localeCompare(String(b || ''), 'zh-CN'); }
+function orderIndex(list, v, last) {
+  var i = list.indexOf(v);
+  return i < 0 ? (last == null ? list.length : last) : i;
+}
+function eraRank(v, desc) {
+  if (!v || v === '未标') return 99;
+  if (v === '跨年代选本') return 90;
+  var i = CLASS_ERAS.indexOf(v);
+  if (i < 0) return 95;
+  return desc ? -i : i;
+}
+function sortBooks(list, sort) {
+  var out = (list || []).slice();
+  function byTitle(a, b) { return zhCmp(a.title, b.title) || (+a.id || 0) - (+b.id || 0); }
+  if (sort === 'title') out.sort(byTitle);
+  else if (sort === 'author') out.sort(function (a, b) {
+    if (!a.author && b.author) return 1;
+    if (a.author && !b.author) return -1;
+    return zhCmp(a.author, b.author) || byTitle(a, b);
+  });
+  else if (sort === 'publishYear') out.sort(function (a, b) {
+    var ya = a.publishYear == null ? -1 : +a.publishYear;
+    var yb = b.publishYear == null ? -1 : +b.publishYear;
+    return yb - ya || byTitle(a, b);
+  });
+  else if (sort === 'eraAsc' || sort === 'eraDesc') out.sort(function (a, b) {
+    return eraRank(a.era, sort === 'eraDesc') - eraRank(b.era, sort === 'eraDesc') || byTitle(a, b);
+  });
+  else if (sort === 'nationality') {
+    var order = CLASS_NATIONALITIES_MAJOR.concat(CLASS_NATIONALITIES_OTHER);
+    out.sort(function (a, b) {
+      var ra = a.nationality ? orderIndex(order, a.nationality, 80) : 99;
+      var rb = b.nationality ? orderIndex(order, b.nationality, 80) : 99;
+      return ra - rb || zhCmp(a.nationality, b.nationality) || byTitle(a, b);
+    });
+  } else out.sort(function (a, b) { // 最近购买；没填购买日期的按入库日
+    var ka = a.purchaseDate || String(a.createdAt || '').slice(0, 10);
+    var kb = b.purchaseDate || String(b.createdAt || '').slice(0, 10);
+    return kb < ka ? -1 : kb > ka ? 1 : (+b.id || 0) - (+a.id || 0);
+  });
+  return out;
+}
+/* 按年代/国籍排序时分组（输入须已用 sortBooks 排好）；其他排序返回 null */
+function groupBooks(list, sort) {
+  if (sort !== 'eraAsc' && sort !== 'eraDesc' && sort !== 'nationality') return null;
+  var groups = [];
+  (list || []).forEach(function (b) {
+    var label = sort === 'nationality' ? (b.nationality || '未标') : (b.era || '未标');
+    var g = groups[groups.length - 1];
+    if (!g || g.label !== label) { g = { label: label, books: [] }; groups.push(g); }
+    g.books.push(b);
+  });
+  return groups;
+}
+
 var Core = {
 CONFIG: CONFIG, isbn13Valid: isbn13Valid, isbn10Valid: isbn10Valid,
 isbn10To13: isbn10To13, cleanIsbn: cleanIsbn, isBookEan: isBookEan,
@@ -803,7 +935,13 @@ findDuplicateCandidates: findDuplicateCandidates,
 pendingIsbnTitle: pendingIsbnTitle, isPendingIsbnTitle: isPendingIsbnTitle,
 titleForSave: titleForSave, findBooksByIsbn: findBooksByIsbn, bindCandidates: bindCandidates, applyIsbnBinding: applyIsbnBinding, mergeIntoExisting: mergeIntoExisting,
 applyDuplicateDecision: applyDuplicateDecision,
-decodeEan13: decodeEan13, decodeEan13Multi: decodeEan13Multi, rotateLum: rotateLum
+decodeEan13: decodeEan13, decodeEan13Multi: decodeEan13Multi, rotateLum: rotateLum,
+CLASS_CATEGORIES: CLASS_CATEGORIES, CLASS_ERAS: CLASS_ERAS,
+CLASS_NATIONALITIES_MAJOR: CLASS_NATIONALITIES_MAJOR, CLASS_NATIONALITIES_OTHER: CLASS_NATIONALITIES_OTHER,
+CLASS_TAGS_COMMON: CLASS_TAGS_COMMON, FILTER_PRESETS: FILTER_PRESETS,
+emptyFilters: emptyFilters, bookFacetValues: bookFacetValues, matchesPreset: matchesPreset,
+matchesFilters: matchesFilters, filterBooks: filterBooks, facetCounts: facetCounts,
+filtersActive: filtersActive, sortBooks: sortBooks, groupBooks: groupBooks
 };
 if (typeof module!== 'undefined' && module.exports) module.exports = Core;
 root.BookshelfCore = Core;
@@ -813,6 +951,7 @@ if (typeof document === 'undefined') return; // Node 测试到此为止
 var API_BASE = 'https://api.github.com/repos/' + CONFIG.owner + '/' + CONFIG.repo;
 var state = {
   data: null, sha: null, tab: 'physical', query: '', sort: 'recent',
+  filters: emptyFilters(), filterPanel: '', natExpanded: false, // 筛选不记上次，打开默认全部
   view: { name: 'home' }, loadedFrom: '', coverBlobs: {} // 本次会话新封面的本地预览
 };
 var app = document.getElementById('app');
@@ -1026,32 +1165,131 @@ function render() {
   return renderHome();
 }
 
-function visibleBooks() {
+/* ============================ 首页：搜索 + 分类筛选 ============================ */
+var SORT_OPTIONS = [
+  { id: 'recent', label: '最近购买', short: '排序' },
+  { id: 'eraAsc', label: '年代 古→今', short: '古→今' },
+  { id: 'eraDesc', label: '年代 今→古', short: '今→古' },
+  { id: 'nationality', label: '国籍', short: '国籍' },
+  { id: 'title', label: '书名', short: '书名' },
+  { id: 'author', label: '作者', short: '作者' },
+  { id: 'publishYear', label: '出版年 新→旧', short: '出版年' }
+];
+function tabBooks() {
+  return state.data.books.filter(function (b) {
+    return (b.type === 'ebook' ? 'ebook' : 'physical') === state.tab;
+  });
+}
+function queryBooks() { // 当前页签 + 搜索文字；筛选计数以此为底
   var q = state.query.trim().toLowerCase();
   var qIsbn = q.replace(/[\s-]/g, '');
-  var list = state.data.books.filter(function (b) {
-    if ((b.type === 'ebook' ? 'ebook' : 'physical') !== state.tab) return false;
+  return tabBooks().filter(function (b) {
     if (!q) return true;
     return (b.title || '').toLowerCase().indexOf(q) >= 0 ||
       (b.author || '').toLowerCase().indexOf(q) >= 0 ||
       (b.translator || '').toLowerCase().indexOf(q) >= 0 ||
       (qIsbn && String(b.isbn || '').indexOf(qIsbn) >= 0);
   });
-  if (state.sort === 'title') {
-    list.sort(function (a, b) { return String(a.title || '').localeCompare(String(b.title || ''), 'zh-CN'); });
-  } else {
-    list.sort(function (a, b) {
-      var ka = a.updatedAt || a.createdAt || '', kb = b.updatedAt || b.createdAt || '';
-      return kb < ka ? -1 : kb > ka ? 1 : (+b.id || 0) - (+a.id || 0);
+}
+function visibleBooks() {
+  return sortBooks(filterBooks(queryBooks(), state.filters), state.sort);
+}
+function rerenderHomeKeepScroll() {
+  var y = window.scrollY;
+  var body = document.querySelector('.fsheet-body');
+  var sy = body ? body.scrollTop : 0;
+  renderHome();
+  window.scrollTo(0, y);
+  var body2 = document.querySelector('.fsheet-body');
+  if (body2) body2.scrollTop = sy;
+}
+function fchip(dim, val, count, selected) {
+  if (!count && !selected) return '';
+  return '<button type="button" class="fchip' + (selected ? ' on' : '') +
+    '" data-fdim="' + esc(dim) + '" data-fval="' + esc(val) + '">' + esc(val) +
+    '<span class="n">' + count + '</span></button>';
+}
+function facetChips(base, dim, order) {
+  var counts = facetCounts(base, state.filters, dim);
+  var sel = state.filters[dim];
+  var vals = order ? order.slice() : Object.keys(counts).sort(function (a, b) {
+    return counts[b] - counts[a] || zhCmp(a, b);
+  });
+  Object.keys(counts).concat(sel).forEach(function (v) {
+    if (vals.indexOf(v) < 0) vals.push(v);
+  });
+  return vals.map(function (v) {
+    return fchip(dim, v, counts[v] || 0, sel.indexOf(v) >= 0);
+  }).join('');
+}
+function filterPanelHtml(base) {
+  var p = state.filterPanel, f = state.filters, title = '', body = '';
+  if (p === 'category') {
+    title = '类型';
+    body = '<div class="fchips">' + facetChips(base, 'category', CLASS_CATEGORIES.concat(['待分类'])) + '</div>';
+  } else if (p === 'era') {
+    title = '年代（按作品内容）';
+    body = '<div class="fchips">' + facetChips(base, 'era', CLASS_ERAS.concat(['未标'])) + '</div>';
+  } else if (p === 'nationality') {
+    title = '作者国籍';
+    var counts = facetCounts(base, f, 'nationality');
+    var sel = f.nationality;
+    body = '<div class="fchips">' + CLASS_NATIONALITIES_MAJOR.map(function (v) {
+      return fchip('nationality', v, counts[v] || 0, sel.indexOf(v) >= 0);
+    }).join('');
+    var others = Object.keys(counts).concat(sel).filter(function (v, i, a) {
+      return CLASS_NATIONALITIES_MAJOR.indexOf(v) < 0 && a.indexOf(v) === i;
+    }).sort(function (a, b) {
+      var order = CLASS_NATIONALITIES_OTHER.concat(['未标']);
+      return orderIndex(order, a, 80) - orderIndex(order, b, 80) || zhCmp(a, b);
     });
-  }
-  return list;
+    var otherN = others.reduce(function (s, v) { return s + (counts[v] || 0); }, 0);
+    var otherSel = others.some(function (v) { return sel.indexOf(v) >= 0; });
+    if (others.length) {
+      body += '<button type="button" class="fchip more' + (otherSel ? ' on' : '') +
+        '" id="f-nat-other">其他<span class="n">' + otherN + '</span> ' +
+        (state.natExpanded ? '▴' : '▾') + '</button>';
+    }
+    body += '</div>';
+    if (state.natExpanded && others.length) {
+      body += '<div class="fchips" style="margin-top:8px">' + others.map(function (v) {
+        return fchip('nationality', v, counts[v] || 0, sel.indexOf(v) >= 0);
+      }).join('') + '</div>';
+    }
+  } else if (p === 'more') {
+    title = '更多筛选';
+    var noOrigin = filterBooks(base, f, 'origin');
+    var cn = noOrigin.filter(function (b) { return b.nationality === '中国'; }).length;
+    var fr = noOrigin.filter(function (b) { return b.nationality && b.nationality !== '中国'; }).length;
+    body = '<h3>中国 / 外国</h3><div class="fchips">' +
+      (cn || f.origin === '中国' ? '<button type="button" class="fchip' + (f.origin === '中国' ? ' on' : '') +
+        '" data-forigin="中国">中国<span class="n">' + cn + '</span></button>' : '') +
+      (fr || f.origin === '外国' ? '<button type="button" class="fchip' + (f.origin === '外国' ? ' on' : '') +
+        '" data-forigin="外国">外国<span class="n">' + fr + '</span></button>' : '') + '</div>' +
+      '<h3>标签</h3><div class="fchips">' + facetChips(base, 'tags', null) + '</div>' +
+      '<h3>出版社</h3><div class="fchips">' + facetChips(base, 'publisher', null) + '</div>';
+  } else if (p === 'sort') {
+    title = '排序';
+    body = SORT_OPTIONS.map(function (o) {
+      return '<button type="button" class="fsort' + (state.sort === o.id ? ' on' : '') +
+        '" data-fsort="' + o.id + '">' + esc(o.label) +
+        (state.sort === o.id ? '<span>✓</span>' : '') + '</button>';
+    }).join('');
+  } else return '';
+  return '<div class="fsheet-overlay" id="fsheet-overlay"><div class="fsheet" role="dialog" aria-label="' + esc(title) + '">' +
+    '<div class="fsheet-head"><b>' + esc(title) + '</b>' +
+    '<span class="muted small">' + filterBooks(base, f).length + ' 本</span>' +
+    '<button type="button" class="btn primary" id="fsheet-done">好了</button></div>' +
+    '<div class="fsheet-body">' + body + '</div></div></div>';
 }
 
 function renderHome() {
   var phys = state.data.books.filter(function (b) { return b.type !== 'ebook'; }).length;
   var ebo = state.data.books.length - phys;
+  var base = queryBooks();
   var list = visibleBooks();
+  var f = state.filters;
+  var active = filtersActive(f);
   var h = '';
   h += '<div class="tabs" role="tablist">' +
     '<button data-tab="physical" class="' + (state.tab === 'physical' ? 'on' : '') + '">实体书 <span class="n">' + phys + '</span></button>' +
@@ -1062,35 +1300,86 @@ function renderHome() {
     '<rect x="1" y="1" width="2" height="16"/><rect x="5" y="1" width="1" height="16"/>' +
     '<rect x="8" y="1" width="3" height="16"/><rect x="13" y="1" width="1" height="16"/>' +
     '<rect x="16" y="1" width="2" height="16"/><rect x="20" y="1" width="1" height="16"/>' +
-    '<rect x="22.5" y="1" width="1.5" height="16"/></svg><span>扫码</span></button>' +
-    '<select id="sort" aria-label="排序"><option value="recent"' + (state.sort === 'recent' ? ' selected' : '') + '>最近</option>' +
-    '<option value="title"' + (state.sort === 'title' ? ' selected' : '') + '>书名</option></select></div>';
+    '<rect x="22.5" y="1" width="1.5" height="16"/></svg><span>扫码</span></button></div>';
+  // 筛选条：点维度弹底部面板；预设一排横滑
+  var moreN = f.tags.length + f.publisher.length + (f.origin ? 1 : 0);
+  var sortOpt = SORT_OPTIONS.filter(function (o) { return o.id === state.sort; })[0] || SORT_OPTIONS[0];
+  function dimBtn(panel, label, n) {
+    return '<button type="button" class="fbtn' + (n ? ' on' : '') + '" data-panel="' + panel + '">' +
+      esc(label) + (n ? '<span class="n">' + n + '</span>' : '') + ' ▾</button>';
+  }
+  h += '<div class="fbar">' +
+    '<button type="button" class="fbtn' + (!active ? ' on' : '') + '" id="f-all">全部 ' +
+      (state.tab === 'physical' ? phys : ebo) + '</button>' +
+    dimBtn('category', '类型', f.category.length) +
+    dimBtn('nationality', '国籍', f.nationality.length) +
+    dimBtn('era', '年代', f.era.length) +
+    dimBtn('more', '更多', moreN) +
+    '<button type="button" class="fbtn' + (state.sort !== 'recent' ? ' on' : '') +
+      '" data-panel="sort">' + esc(sortOpt.short) + ' ▾</button></div>';
+  var noPreset = filterBooks(base, f, 'preset');
+  h += '<div class="fpresets">' + FILTER_PRESETS.map(function (p) {
+    var n = noPreset.filter(function (b) { return matchesPreset(b, p.id); }).length;
+    var on = f.preset === p.id;
+    return '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-preset="' + p.id + '"' +
+      (!n && !on ? ' disabled' : '') + '>' + esc(p.label) + '<span class="n">' + n + '</span></button>';
+  }).join('') + '</div>';
+  if (active) {
+    var chips = [];
+    FILTER_DIMS.forEach(function (dim) {
+      f[dim].forEach(function (v) {
+        chips.push('<button type="button" class="fchip on small-chip" data-fdim="' + dim +
+          '" data-fval="' + esc(v) + '">' + esc(v) + ' ×</button>');
+      });
+    });
+    if (f.origin) chips.push('<button type="button" class="fchip on small-chip" data-forigin="' +
+      esc(f.origin) + '">' + esc(f.origin) + ' ×</button>');
+    if (f.preset) {
+      var pl = FILTER_PRESETS.filter(function (p) { return p.id === f.preset; })[0];
+      chips.push('<button type="button" class="fchip on small-chip" data-preset="' + f.preset +
+        '">' + esc(pl ? pl.label : f.preset) + ' ×</button>');
+    }
+    h += '<div class="factive"><div class="fchips">' + chips.join('') + '</div>' +
+      '<div class="factive-line"><b>' + list.length + ' 本</b>' +
+      '<button type="button" class="back" id="f-clear">清除全部</button></div></div>';
+  }
   if (canEdit()) {
     h += '<div class="actions"><button class="btn primary" id="btn-add">＋ 入库一本</button>' +
       '<button class="btn" id="btn-import">导入电子书文件夹</button></div>';
   } else {
     h += '<div class="notice">现在是<b>只读</b>。要增删改、记笔记、导入电子书，先到右上「设置」粘贴 GitHub 令牌（只存这台设备的浏览器里）。</div>';
   }
-  h += '<div class="countline">' + (state.query ? '找到 ' + list.length + ' 本' :
+  h += '<div class="countline">' + ((state.query || active) ? '找到 ' + list.length + ' 本' :
     (state.tab === 'physical' ? '实体书 ' + phys + ' 本' : '电子书 ' + ebo + ' 本')) +
     ' · 数据来源：' + esc(state.loadedFrom) + '</div>';
+  function bookCard(b) {
+    return '<button class="book" data-book="' + esc(b.id) + '">' + coverHtml(b) +
+      '<div class="t">' + esc(b.title || '（无书名）') + '</div>' +
+      '<div class="au">' + esc(b.author || '') + '</div>' +
+      (b.pendingEnrichment ? '<span class="badge pending">待 Muse 补全</span>' : '') +
+      (!b.category ? '<span class="badge pending">待分类</span>' : '') +
+      ((b.notes || []).length ? '<span class="badge">笔记 ' + b.notes.length + '</span>' : '') +
+      '</button>';
+  }
   if (!list.length) {
-    h += '<p class="muted pad">' + (state.query ? '没有匹配的书。' :
+    h += '<p class="muted pad">' + (active ? '这个组合没有书。点「清除全部」重来。' :
+      state.query ? '没有匹配的书。' :
       state.tab === 'ebook' ? '电子书还是空的。点「导入电子书文件夹」，选电脑 / U盘 / BOOX 里的书文件夹，本地解析入库（书文件不上传）。' :
       '还没有书。') + '</p>';
   } else {
-    h += '<div class="grid">' + list.map(function (b) {
-      return '<button class="book" data-book="' + esc(b.id) + '">' + coverHtml(b) +
-        '<div class="t">' + esc(b.title || '（无书名）') + '</div>' +
-        '<div class="au">' + esc(b.author || '') + '</div>' +
-        (b.pendingEnrichment ? '<span class="badge pending">待 Muse 补全</span>' : '') +
-        ((b.notes || []).length ? '<span class="badge">笔记 ' + b.notes.length + '</span>' : '') +
-        '</button>';
-    }).join('') + '</div>';
+    var groups = groupBooks(list, state.sort);
+    h += groups ? groups.map(function (g) {
+      return '<h2 class="fgroup">' + esc(g.label) + ' <span class="muted">' + g.books.length + ' 本</span></h2>' +
+        '<div class="grid">' + g.books.map(bookCard).join('') + '</div>';
+    }).join('') : '<div class="grid">' + list.map(bookCard).join('') + '</div>';
   }
+  h += filterPanelHtml(base);
   app.innerHTML = h;
   app.querySelectorAll('[data-tab]').forEach(function (el) {
-    el.onclick = function () { state.tab = el.dataset.tab; renderHome(); };
+    el.onclick = function () {
+      state.tab = el.dataset.tab; state.filters = emptyFilters(); state.filterPanel = '';
+      renderHome();
+    };
   });
   var q = document.getElementById('q');
   q.oninput = function () {
@@ -1099,7 +1388,51 @@ function renderHome() {
     var q2 = document.getElementById('q'); q2.focus();
     try { q2.setSelectionRange(pos, pos); } catch (e) {}
   };
-  document.getElementById('sort').onchange = function (e) { state.sort = e.target.value; renderHome(); };
+  document.getElementById('f-all').onclick = function () {
+    state.filters = emptyFilters(); state.filterPanel = ''; renderHome();
+  };
+  var fc = document.getElementById('f-clear');
+  if (fc) fc.onclick = function () {
+    state.filters = emptyFilters(); state.filterPanel = ''; state.query = ''; renderHome();
+  };
+  app.querySelectorAll('[data-panel]').forEach(function (el) {
+    el.onclick = function () { state.filterPanel = el.dataset.panel; rerenderHomeKeepScroll(); };
+  });
+  app.querySelectorAll('[data-fdim]').forEach(function (el) {
+    el.onclick = function () {
+      var sel = state.filters[el.dataset.fdim], i = sel.indexOf(el.dataset.fval);
+      if (i >= 0) sel.splice(i, 1); else sel.push(el.dataset.fval);
+      rerenderHomeKeepScroll();
+    };
+  });
+  app.querySelectorAll('[data-forigin]').forEach(function (el) {
+    el.onclick = function () {
+      state.filters.origin = state.filters.origin === el.dataset.forigin ? '' : el.dataset.forigin;
+      rerenderHomeKeepScroll();
+    };
+  });
+  app.querySelectorAll('[data-preset]').forEach(function (el) {
+    el.onclick = function () {
+      state.filters.preset = state.filters.preset === el.dataset.preset ? '' : el.dataset.preset;
+      rerenderHomeKeepScroll();
+    };
+  });
+  app.querySelectorAll('[data-fsort]').forEach(function (el) {
+    el.onclick = function () {
+      state.sort = el.dataset.fsort; state.filterPanel = ''; renderHome(); window.scrollTo(0, 0);
+    };
+  });
+  var no = document.getElementById('f-nat-other');
+  if (no) no.onclick = function () { state.natExpanded = !state.natExpanded; rerenderHomeKeepScroll(); };
+  var overlay = document.getElementById('fsheet-overlay');
+  if (overlay) {
+    overlay.onclick = function (e) {
+      if (e.target === overlay) { state.filterPanel = ''; rerenderHomeKeepScroll(); }
+    };
+    document.getElementById('fsheet-done').onclick = function () {
+      state.filterPanel = ''; rerenderHomeKeepScroll();
+    };
+  }
   app.querySelectorAll('[data-book]').forEach(function (el) {
     el.onclick = function () { go({ name: 'detail', id: +el.dataset.book }); };
   });
@@ -1150,13 +1483,17 @@ function renderDetail(id) {
   } else row('位置', b.location);
   row('状态', statusLabel(b.status));
   row('评分', b.rating != null ? '★'.repeat(Math.round(b.rating)) + ' ' + b.rating + '/5' : '');
+  row('类型', b.category || '待分类'); row('作者国籍', b.nationality);
+  row('年代', b.era);
+  row('标签', (b.tags || []).join(' · '));
+  row('适合', (b.readers || []).filter(function (r) { return /可读$/.test(r); }).join(' · '));
   row('版本', b.editionConfirmed === false ? '版本待确认' : '');
   row('备注', b.remark);
   // 契约外多出来的标量字段有则显示（binding/language 等），内部字段不露
   var known = ['id','type','title','author','translator','publisher','publishYear','isbn','pages',
     'pageCount','cover','coverUrl','source','purchaseDate','purchasePriceYuan','location','locations',
     'format','status','rating','remark','editionConfirmed','pendingEnrichment','notes','noteCount',
-    'createdAt','updatedAt'];
+    'createdAt','updatedAt','nationality','era','category','tags','readers'];
   var labels = { binding: '装帧', language: '语言', subtitle: '副标题', series: '丛书',
                  originalTitle: '原作名', doubanRating: '豆瓣评分' };
   Object.keys(b).forEach(function (k) {
@@ -1459,7 +1796,8 @@ function blankBook(type) {
     publisher: '', publishYear: null, isbn: '', pages: null, cover: '', coverUrl: '',
     source: '', purchaseDate: '', purchasePriceYuan: null, location: '', locations: [],
     format: '', status: 'unread', rating: null, remark: '', editionConfirmed: true,
-    pendingEnrichment: false, notes: [] };
+    pendingEnrichment: false, notes: [], nationality: '', era: '', category: '',
+    tags: [], readers: [] }; // 未标分类的新书进「待分类」，Muse 同步时标
 }
 function renderAdd(v) {
   var type = v.type || 'physical';
@@ -1673,6 +2011,30 @@ function renderForm(v) {
   }
   h += f('封面 URL（仓库里没封面图时用）', 'coverUrl', b.coverUrl);
   h += f('仓库封面路径（如 covers/1.jpg，一般不用动）', 'cover', b.cover);
+  function sel(label, id, options, val) {
+    var opts = options.slice();
+    if (val && opts.indexOf(val) < 0) opts.push(val);
+    return '<label class="f"><span>' + label + '</span><select id="f-' + id + '">' +
+      '<option value="">未标</option>' + opts.map(function (o) {
+        return '<option value="' + esc(o) + '"' + (val === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+      }).join('') + '</select></label>';
+  }
+  h += '<h3>分类（可留空，未标进「待分类」）</h3>';
+  h += '<div class="row">' + sel('类型', 'category', CLASS_CATEGORIES, b.category) +
+    sel('作者国籍', 'nationality', CLASS_NATIONALITIES_MAJOR.concat(CLASS_NATIONALITIES_OTHER), b.nationality) + '</div>';
+  h += sel('年代（按作品内容）', 'era', CLASS_ERAS, b.era);
+  var tagOpts = CLASS_TAGS_COMMON.slice();
+  (b.tags || []).forEach(function (t) { if (tagOpts.indexOf(t) < 0) tagOpts.push(t); });
+  h += '<label class="f"><span>标签（点选）</span></label><div class="fchips tagpick" id="f-tags">' +
+    tagOpts.map(function (t) {
+      return '<button type="button" class="fchip' + ((b.tags || []).indexOf(t) >= 0 ? ' on' : '') +
+        '" data-ftag="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('') + '</div>';
+  h += f('新标签（逗号分隔，可空）', 'newTags', '');
+  h += '<div class="row">' + ['儿子可读', '女儿可读'].map(function (r) {
+    return '<label class="check"><input type="checkbox" data-freader="' + r + '"' +
+      ((b.readers || []).indexOf(r) >= 0 ? ' checked' : '') + '><span>' + r + '</span></label>';
+  }).join('') + '</div>';
   h += '<label class="f"><span>备注</span><textarea id="f-remark" rows="3">' + esc(b.remark || '') + '</textarea></label>';
   h += '<label class="check"><input type="checkbox" id="f-pending"' + (b.pendingEnrichment ? ' checked' : '') +
     '><span>待 Muse 补全（字段没查全时勾上，之后让 Muse 服务端查豆瓣等补齐）</span></label>';
@@ -1685,6 +2047,9 @@ function renderForm(v) {
   function back() { go(v.isNew ? { name: 'home' } : { name: 'detail', id: b.id }); }
   document.getElementById('bk').onclick = back;
   document.getElementById('f-cancel').onclick = back;
+  app.querySelectorAll('[data-ftag]').forEach(function (el) {
+    el.onclick = function () { el.classList.toggle('on'); };
+  });
   document.getElementById('f-save').onclick = function () {
     var g = function (id) { var e = document.getElementById('f-' + id); return e ? e.value.trim() : ''; };
     var num = function (id) { var s = g(id); return s === '' ? null : (isNaN(+s) ? null : +s); };
@@ -1702,6 +2067,14 @@ function renderForm(v) {
       remark: g('remark'),
       pendingEnrichment: titleInfo.placeholder || document.getElementById('f-pending').checked,
       editionConfirmed: document.getElementById('f-edition').checked,
+      category: g('category'), nationality: g('nationality'), era: g('era'),
+      tags: Array.prototype.slice.call(app.querySelectorAll('[data-ftag].on'))
+        .map(function (el) { return el.dataset.ftag; })
+        .concat(g('newTags').split(/[,，、]/).map(function (t) { return t.trim(); }).filter(Boolean))
+        .filter(function (t, i, a) { return a.indexOf(t) === i; }),
+      readers: (b.readers || []).filter(function (r) { return !/可读$/.test(r); })
+        .concat(Array.prototype.slice.call(app.querySelectorAll('[data-freader]:checked'))
+          .map(function (el) { return el.dataset.freader; })),
       notes: b.notes || [], updatedAt: nowIso()
     });
     if ('pageCount' in out) out.pageCount = out.pages;
