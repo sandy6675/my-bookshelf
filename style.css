@@ -138,3 +138,8 @@ label.dup-cand:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1p
   border-top:1px solid var(--line);background:var(--card)}
 .dup-actions .btn{flex:1;padding:12px 10px;white-space:nowrap}
 @media(max-width:560px){.dup-actions{flex-direction:column}.dup-actions .btn{width:100%}}
+.bind-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;
+  text-align:left;min-height:52px;padding:9px 12px;margin-top:6px}
+.bind-row .bind-t{font-weight:700;flex:1 1 100%}
+#sr-bind-panel{margin-top:8px}
+#sr-bind-q{min-height:48px}

@@ -84,6 +84,35 @@ function findBooksByIsbn(books, isbn) {
   if (!code) return [];
   return (books || []).filter(function (b) { return cleanIsbn(b && b.isbn) === code; });
 }
+
+/* 绑定老书候选：按书名/作者搜，无 ISBN 的排前面（老书逐本扫一次绑定，
+* 不重复入库）；已有别的 ISBN 的也列出但排后面，UI 绑定前要确认覆盖。 */
+function bindCandidates(books, query, limit) {
+  var q = String(query || '').trim().toLowerCase();
+  var list = (books || []).filter(function (b) {
+    if (!q) return true;
+    return (b.title || '').toLowerCase().indexOf(q) >= 0 ||
+      (b.author || '').toLowerCase().indexOf(q) >= 0;
+  });
+  list.sort(function (a, b) {
+    var ea = cleanIsbn(a.isbn) ? 1 : 0, eb = cleanIsbn(b.isbn) ? 1 : 0;
+    if (ea !== eb) return ea - eb;
+    return String(a.title || '').localeCompare(String(b.title || ''), 'zh-CN');
+  });
+  return list.slice(0, limit || 30);
+}
+/* 把扫到的 ISBN 写到架上老书：只动 isbn/pendingEnrichment/updatedAt，
+* 出版社封面页数留 Muse 事后补；可重放（冲突重试时再跑一遍无副作用）。 */
+function applyIsbnBinding(data, id, isbn, now) {
+  var code = cleanIsbn(isbn);
+  if (!code) throw new Error('ISBN 不合法');
+  var x = (data.books || []).find(function (y) { return +y.id === +id; });
+  if (!x) throw new Error('这本书已被删除');
+  x.isbn = code;
+  x.pendingEnrichment = true;
+  if (now) x.updatedAt = now;
+  return x;
+}
 function titleForSave(title, isbn) {
   var t = String(title == null ? '' : title).trim(), code = cleanIsbn(isbn);
   if (t && !isPendingIsbnTitle(t)) return { title: t, placeholder: false };
@@ -772,7 +801,7 @@ classifyImport: classifyImport, mergeBatch: mergeBatch,
 normalizeDuplicateText: dupNormalize, duplicateTitleForms: duplicateTitleForms,
 findDuplicateCandidates: findDuplicateCandidates,
 pendingIsbnTitle: pendingIsbnTitle, isPendingIsbnTitle: isPendingIsbnTitle,
-titleForSave: titleForSave, findBooksByIsbn: findBooksByIsbn, mergeIntoExisting: mergeIntoExisting,
+titleForSave: titleForSave, findBooksByIsbn: findBooksByIsbn, bindCandidates: bindCandidates, applyIsbnBinding: applyIsbnBinding, mergeIntoExisting: mergeIntoExisting,
 applyDuplicateDecision: applyDuplicateDecision,
 decodeEan13: decodeEan13, decodeEan13Multi: decodeEan13Multi, rotateLum: rotateLum
 };
@@ -1897,9 +1926,15 @@ function renderScanResult(v) {
       '扫不到不等于真没有——要是眼熟，先回书架搜书名确认；确定是新书再入库，' +
       '查不到书目也能空书名直接保存，Muse 事后补全并查重合并。</p>' +
       '<div class="actions">' + (canEdit()
-        ? '<button class="btn primary" id="sr-add">入库这本</button>'
+        ? '<button class="btn primary" id="sr-bind">绑定到架上老书</button>' +
+          '<button class="btn" id="sr-add">入库这本</button>'
         : '<button class="btn primary" id="sr-settings">去设置令牌后入库</button>') +
       '<button class="btn" id="sr-again">再扫一本</button></div>' +
+      '<div id="sr-bind-panel" hidden>' +
+      '<p class="small muted">搜书名，点架上那本老书，刚扫的 ISBN 就写到它身上' +
+      '（无 ISBN 的排前面）；出版社、封面、页数 Muse 事后补，不会重复入库。</p>' +
+      '<input type="search" id="sr-bind-q" placeholder="搜书名 / 作者，如：红楼梦">' +
+      '<div id="sr-bind-list"></div></div>' +
       '<p class="small" id="sr-msg"></p></div>';
   }
   app.innerHTML = h;
@@ -1914,6 +1949,47 @@ function renderScanResult(v) {
   var add = document.getElementById('sr-add'), set = document.getElementById('sr-settings'),
       again = document.getElementById('sr-again');
   if (add) add.onclick = function () { startIsbnBook(isbn, type, document.getElementById('sr-msg')); };
+  var bindBtn = document.getElementById('sr-bind');
+  if (bindBtn) bindBtn.onclick = function () {
+    var panel = document.getElementById('sr-bind-panel');
+    var q = document.getElementById('sr-bind-q'), list = document.getElementById('sr-bind-list');
+    var msg = document.getElementById('sr-msg');
+    panel.hidden = !panel.hidden;
+    if (panel.hidden) return;
+    function draw() {
+      var rows = bindCandidates(state.data.books, q.value, 30);
+      list.innerHTML = rows.length ? rows.map(function (b) {
+        var code = cleanIsbn(b.isbn);
+        return '<button class="btn bind-row" data-bind="' + esc(b.id) + '">' +
+          '<span class="bind-t">' + esc(b.title || '（无书名）') + '</span>' +
+          '<span class="small muted">' + (b.type === 'ebook' ? '电子书' : '实体书') +
+          (b.author ? ' · ' + esc(b.author) : '') +
+          (b.publisher ? ' · ' + esc(b.publisher) : '') + '</span>' +
+          (code ? '<span class="badge">已有 ISBN ' + esc(code) + '</span>'
+                : '<span class="badge pending">无 ISBN</span>') + '</button>';
+      }).join('') : '<p class="small muted pad">没搜到。换个书名试试，或点「入库这本」。</p>';
+      list.querySelectorAll('[data-bind]').forEach(function (el) {
+        el.onclick = function () {
+          var b = findBook(+el.dataset.bind);
+          if (!b) return;
+          var old = cleanIsbn(b.isbn);
+          if (old && old !== isbn && !confirm('《' + (b.title || '') + '》已有 ISBN ' + old +
+              '，确定换成刚扫的 ' + isbn + '？')) return;
+          if (!confirm('把 ISBN ' + isbn + ' 绑定到《' + (b.title || '') + '》？')) return;
+          msg.textContent = '保存中…';
+          commit('bookshelf: bind ISBN ' + isbn + ' to ' + (b.title || b.id), function (data) {
+            applyIsbnBinding(data, b.id, isbn, nowIso());
+          }).then(function () {
+            toast('已绑定到《' + (b.title || '') + '》，出版社封面页数 Muse 事后补。', 6000);
+            go({ name: 'detail', id: +b.id });
+          }).catch(function (e) { msg.textContent = ''; toast(e.message, 7000); });
+        };
+      });
+    }
+    q.oninput = draw;
+    draw();
+    q.focus();
+  };
   if (set) set.onclick = function () { go({ name: 'settings' }); };
   if (again) again.onclick = function () { go({ name: 'scan', type: type, purpose: 'search' }); };
 }
