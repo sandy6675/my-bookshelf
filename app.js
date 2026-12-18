@@ -1331,13 +1331,18 @@ function renderSettings() {
 }
 
 /* ============================ ISBN 自动补全 ============================
- * 浏览器直连、且实测带 Origin 时 CORS 放行的只有两个源：
- *   Google Books（access-control-allow-origin 回显本站；但国内网络多半不通，
- *                 无 key 还可能 429 限流）
- *   Open Library（access-control-allow-origin: *；中文书收录少）
- * 豆瓣（网页无 CORS 头；rexxar 接口对浏览器请求回 400）和微信读书
- * （CORS 只放行 weread.qq.com 且要登录）纯前端查不了，这里不假装能查：
- * 查不到/不全就标 pendingEnrichment，留给 Muse 服务端补。
+ * 2026-12-18 系统排查后，浏览器直连、免费无 key、实测 CORS 放行（*）的源：
+ *   Google Books（国内网络多半不通，无 key 还可能 429）
+ *   Open Library（中文书收录少，但 DK 等大社书常有）
+ *   World of Books（英国二手书 Shopify 店，/products/book-<ISBN>.js 跨域全开，
+ *     给书名+封面；中文书只收录一部分，如《红楼梦》北京联合版查得到）
+ *   shlf.bid（Open Library/Wikidata 聚合，只取书名作者——它的年份是作品年
+ *     不是版本年，绝不填出版年份）
+ * 豆瓣（无 CORS 头、官方 API 要 apikey）、微信读书（要登录）、多抓鱼（接口
+ * 401 要登录）、当当/京东（WAF）、国图/CALIS/上图（无 CORS 或要 key）、
+ * 聚合/极速/ISBNdb（注册 key/付费）纯前端都查不了；免费 CORS 代理实测
+ * allorigins 超时、cors.lol 要付费 key、codetabs 已关。这里不假装能查：
+ * 查不到/不全标 pendingEnrichment，服务端（豆瓣 4/4 测试 ISBN 全中）补。
  * 每源独立 6 秒超时、并行跑，互不阻塞，结果里写清哪源没通。 */
 function isbnSourceGoogle(isbn) {
   return fetchT('https://www.googleapis.com/books/v1/volumes?q=isbn:' + isbn + '&maxResults=5',
@@ -1386,10 +1391,39 @@ function isbnSourceOpenLibrary(isbn) {
     };
   });
 }
+function isbnSourceWorldOfBooks(isbn) {
+  return fetchT('https://www.worldofbooks.com/products/book-' + isbn + '.js',
+    {}, CONFIG.isbnTimeoutMs).then(function (r) {
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    if (!d || !d.title) return null;
+    var img = d.featured_image || (d.images || [])[0] || '';
+    return { title: d.title, author: '', publisher: '', publishYear: null,
+      pages: null, coverUrl: img ? ('https:' + String(img).replace(/^https?:/, '')) : '' };
+  });
+}
+function isbnSourceShlf(isbn) {
+  return fetchT('https://shlf.bid/api/v1/isbn/' + isbn, {}, CONFIG.isbnTimeoutMs)
+    .then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      var b = d && d.book;
+      if (!b || !b.title) return null;
+      return { title: b.title,
+        author: (b.authors || []).map(function (a) { return a.name; }).filter(Boolean).join('，'),
+        publisher: '', publishYear: null, pages: null, coverUrl: '' };
+    });
+}
 function lookupIsbn(isbn) {
   var sources = [
     { name: 'Google Books', fn: isbnSourceGoogle },
-    { name: 'Open Library', fn: isbnSourceOpenLibrary }
+    { name: 'Open Library', fn: isbnSourceOpenLibrary },
+    { name: 'World of Books', fn: isbnSourceWorldOfBooks },
+    { name: 'shlf.bid', fn: isbnSourceShlf }
   ];
   return Promise.all(sources.map(function (s) {
     return s.fn(isbn).then(
@@ -1444,7 +1478,7 @@ function renderAdd(v) {
   '<div class="row"><input type="text" id="isbn-in" inputmode="numeric" placeholder="9787…（连字符可有可无）">' +
   '<button class="btn primary" id="btn-isbn" style="flex:0 0 auto">查询补全</button></div>' +
   '<p class="small" id="isbn-msg"></p>' +
-  '<p class="small muted">浏览器直连 Google Books + Open Library（豆瓣/微信读书被 CORS 挡，纯前端查不了）。' +
+  '<p class="small muted">浏览器直连 Google Books / Open Library / World of Books / shlf.bid（豆瓣等中文库被 CORS 挡，纯前端查不了）。' +
   '中文书常常查不全——查到多少预填多少，缺的标「待 Muse 补全」，不会编。</p></div>' +
   '<div class="card"><h2>③ 手动填</h2><button class="btn" id="btn-manual">直接填表单</button>' +
   (type === 'ebook' ? '<p class="small muted" style="margin-top:10px">整批电子书别一本本填：</p>' +
@@ -1487,7 +1521,7 @@ function startIsbnBook(isbn, type, msgEl) {
   // 同 ISBN / 同名都不在这里拦：先查全字段预填表单，保存前统一弹查重窗
   // 让用户选「合并到已有书（只补缺项）/ 另一版本新增 / 取消」（见 renderForm）。
   // 老书大多没 ISBN，只比 ISBN 正是之前重复入库没拦住的原因。
-  if (msgEl) msgEl.textContent = '查询 Google Books / Open Library 中（每源最多 6 秒）…';
+  if (msgEl) msgEl.textContent = '查询书目数据库中（4 个源并行，每源最多 6 秒）…';
   lookupIsbn(isbn).then(function (r) {
     var b = blankBook(type);
     Object.assign(b, r.fields);
@@ -1921,7 +1955,8 @@ function renderScanResult(v) {
           (b.author ? ' · ' + esc(b.author) : '') + '</div></button>';
       }).join('') + '</div>';
   } else {
-    h += '<div class="card"><h2>架上没有这本</h2>' +
+    h += '<div class="card"><h2>按 ISBN 没认出来</h2><div id="sr-lookup">' +
+      '<p class="small muted">正在查书目数据库认这本书…</p></div>' +
       '<p class="small muted">按 ISBN 没找到。提醒一句：架上老书大多没记 ISBN，' +
       '扫不到不等于真没有——要是眼熟，先回书架搜书名确认；确定是新书再入库，' +
       '查不到书目也能空书名直接保存，Muse 事后补全并查重合并。</p>' +
@@ -1992,6 +2027,47 @@ function renderScanResult(v) {
   };
   if (set) set.onclick = function () { go({ name: 'settings' }); };
   if (again) again.onclick = function () { go({ name: 'scan', type: type, purpose: 'search' }); };
+  // 架上 ISBN 没命中时自动查书目：认出书名就按书名对老书，认对了点一下
+  // 就绑定（只写 ISBN，细节服务端补），不用用户自己搜书名。
+  var lk = document.getElementById('sr-lookup');
+  if (lk) lookupIsbn(isbn).then(function (r) {
+    if (!document.body.contains(lk)) return;
+    if (!r.fields.title) {
+      lk.innerHTML = '<p class="small muted">浏览器能直连的书目库都没收录这个 ISBN' +
+        '（中文书常见）。可以手动绑定老书，或直接入库，Muse 事后用豆瓣补全合并。</p>';
+      return;
+    }
+    var cand = Object.assign(blankBook(type), r.fields, { isbn: isbn });
+    var dup = findDuplicateCandidates(cand, state.data.books);
+    var rows = dup.sameType.concat(dup.otherType);
+    var html = '<p class="small">查到了：<b>《' + esc(r.fields.title) + '》</b>' +
+      (r.fields.author ? ' · ' + esc(r.fields.author) : '') +
+      (r.fields.publisher ? ' · ' + esc(r.fields.publisher) : '') + '</p>';
+    if (rows.length) {
+      html += '<p class="small muted">架上书名对得上的老书（多半就是它，没记 ISBN 而已）：</p>' +
+        rows.map(function (e) {
+          return '<button class="btn bind-row" data-auto-bind="' + esc(e.book.id) + '">' +
+            '<span class="bind-t">就是这本：' + esc(e.book.title || '') + '</span>' +
+            '<span class="small muted">' + esc(e.reasons.join('；')) + '</span></button>';
+        }).join('');
+    } else {
+      html += '<p class="small muted">架上没有同名的，多半是新书——点「入库这本」书名封面会自动填好。</p>';
+    }
+    lk.innerHTML = html;
+    lk.querySelectorAll('[data-auto-bind]').forEach(function (el) {
+      el.onclick = function () {
+        if (!canEdit()) { toast('绑定要写 GitHub，先去设置令牌。', 6000); return; }
+        var b = findBook(+el.dataset.autoBind);
+        if (!b || !confirm('把 ISBN ' + isbn + ' 绑定到《' + (b.title || '') + '》？')) return;
+        commit('bookshelf: bind ISBN ' + isbn + ' to ' + (b.title || b.id), function (data) {
+          applyIsbnBinding(data, b.id, isbn, nowIso());
+        }).then(function () {
+          toast('绑好了，以后再扫直接认出。出版社封面页数 Muse 事后补。', 6000);
+          go({ name: 'detail', id: +b.id });
+        }).catch(function (e) { toast(e.message, 7000); });
+      };
+    });
+  }).catch(function () { if (document.body.contains(lk)) lk.innerHTML = ''; });
 }
 
 /* ============================ 导入电子书 ============================
