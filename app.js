@@ -77,6 +77,13 @@ function isPendingIsbnTitle(title) {
 }
 /* 保存时的书名口径：有真书名用真书名；书名空/还是旧占位但有合法 ISBN，
 * 用（按当前 ISBN 重新生成的）占位书名；两者都无返回 null，表单拦下。 */
+/* 扫码查找：全架（实体+电子）按清洗后的 ISBN 精确找。老书没记 ISBN 的
+* 找不到是预期内，UI 要把这句说清，别让用户以为架上真没有。 */
+function findBooksByIsbn(books, isbn) {
+  var code = cleanIsbn(isbn);
+  if (!code) return [];
+  return (books || []).filter(function (b) { return cleanIsbn(b && b.isbn) === code; });
+}
 function titleForSave(title, isbn) {
   var t = String(title == null ? '' : title).trim(), code = cleanIsbn(isbn);
   if (t && !isPendingIsbnTitle(t)) return { title: t, placeholder: false };
@@ -765,7 +772,7 @@ classifyImport: classifyImport, mergeBatch: mergeBatch,
 normalizeDuplicateText: dupNormalize, duplicateTitleForms: duplicateTitleForms,
 findDuplicateCandidates: findDuplicateCandidates,
 pendingIsbnTitle: pendingIsbnTitle, isPendingIsbnTitle: isPendingIsbnTitle,
-titleForSave: titleForSave, mergeIntoExisting: mergeIntoExisting,
+titleForSave: titleForSave, findBooksByIsbn: findBooksByIsbn, mergeIntoExisting: mergeIntoExisting,
 applyDuplicateDecision: applyDuplicateDecision,
 decodeEan13: decodeEan13, decodeEan13Multi: decodeEan13Multi, rotateLum: rotateLum
 };
@@ -985,6 +992,7 @@ function render() {
   if (v.name === 'form') return renderForm(v);
   if (v.name === 'add') return renderAdd(v);
   if (v.name === 'scan') return renderScan(v);
+  if (v.name === 'scan-result') return renderScanResult(v);
   if (v.name === 'import') return renderImport();
   return renderHome();
 }
@@ -1020,6 +1028,12 @@ function renderHome() {
     '<button data-tab="physical" class="' + (state.tab === 'physical' ? 'on' : '') + '">实体书 <span class="n">' + phys + '</span></button>' +
     '<button data-tab="ebook" class="' + (state.tab === 'ebook' ? 'on' : '') + '">电子书 <span class="n">' + ebo + '</span></button></div>';
   h += '<div class="toolbar"><input type="search" id="q" placeholder="搜书名 / 作者 / ISBN" value="' + esc(state.query) + '">' +
+    '<button class="btn primary scan-btn" id="btn-scan-search" aria-label="扫码查找 ISBN" title="扫 ISBN 条码查找">' +
+    '<svg viewBox="0 0 24 18" width="22" height="17" aria-hidden="true" fill="currentColor">' +
+    '<rect x="1" y="1" width="2" height="16"/><rect x="5" y="1" width="1" height="16"/>' +
+    '<rect x="8" y="1" width="3" height="16"/><rect x="13" y="1" width="1" height="16"/>' +
+    '<rect x="16" y="1" width="2" height="16"/><rect x="20" y="1" width="1" height="16"/>' +
+    '<rect x="22.5" y="1" width="1.5" height="16"/></svg><span>扫码</span></button>' +
     '<select id="sort" aria-label="排序"><option value="recent"' + (state.sort === 'recent' ? ' selected' : '') + '>最近</option>' +
     '<option value="title"' + (state.sort === 'title' ? ' selected' : '') + '>书名</option></select></div>';
   if (canEdit()) {
@@ -1060,6 +1074,10 @@ function renderHome() {
   app.querySelectorAll('[data-book]').forEach(function (el) {
     el.onclick = function () { go({ name: 'detail', id: +el.dataset.book }); };
   });
+  // 扫码查找只读也能用（只查架上数据）；入库才要令牌
+  document.getElementById('btn-scan-search').onclick = function () {
+    go({ name: 'scan', type: state.tab, purpose: 'search' });
+  };
   var ba = document.getElementById('btn-add'), bi = document.getElementById('btn-import');
   if (ba) ba.onclick = function () { go({ name: 'add', type: state.tab }); };
   if (bi) bi.onclick = function () { go({ name: 'import' }); };
@@ -1738,8 +1756,8 @@ function beep() {
 }
 
 function renderScan(v) {
-  var type = v.type || 'physical';
-  app.innerHTML = '<button class="back" id="bk">‹ 返回</button><h1>扫 ISBN 条码</h1>' +
+  var type = v.type || 'physical', searching = v.purpose === 'search';
+  app.innerHTML = '<button class="back" id="bk">‹ 返回</button><h1>' + (searching ? '扫码查找' : '扫 ISBN 条码') + '</h1>' +
   '<div class="scan-wrap"><video id="vid" playsinline muted autoplay></video>' +
   '<div class="reticle"></div></div>' +
   '<p class="small" id="s-msg">正在打开后置相机…把书背条码<b>横着</b>放进黄框、条码两边留一点白（贴边反而读不出），距离约 15–25 厘米，避开反光。</p>' +
@@ -1749,8 +1767,11 @@ function renderScan(v) {
   '<p class="small muted" id="s-tech"></p>';
   var msg = document.getElementById('s-msg'), tech = document.getElementById('s-tech');
   var video = document.getElementById('vid');
-  document.getElementById('bk').onclick = function () { stopScan(); go({ name: 'add', type: type }); };
-  document.getElementById('s-manual').onclick = function () { stopScan(); go({ name: 'add', type: type }); };
+  var scanBack = function () { stopScan(); go(searching ? { name: 'home' } : { name: 'add', type: type }); };
+  document.getElementById('bk').onclick = scanBack;
+  var manualBtn = document.getElementById('s-manual');
+  if (searching) manualBtn.textContent = '回书架搜索';
+  manualBtn.onclick = scanBack;
   document.getElementById('s-photo').onchange = function (e) {
     var f = e.target.files[0]; if (!f) return;
     stopScan(); msg.textContent = '识别照片中…';
@@ -1766,6 +1787,15 @@ function renderScan(v) {
     stopScan();
     if (navigator.vibrate) navigator.vibrate(120);
     beep();
+    if (searching) {
+      var hits = findBooksByIsbn(state.data.books, code);
+      if (hits.length === 1) {
+        state.tab = hits[0].type === 'ebook' ? 'ebook' : 'physical';
+        go({ name: 'detail', id: hits[0].id });
+        toast('架上有这本：' + (hits[0].title || code), 5000);
+      } else go({ name: 'scan-result', isbn: code, type: type });
+      return;
+    }
     msg.innerHTML = '<span class="ok">读到 ISBN ' + esc(code) + '</span>，查询中…';
     startIsbnBook(code, type, msg);
   }
@@ -1844,6 +1874,48 @@ function renderScan(v) {
     msg.innerHTML = '<span class="err">相机打不开（' + esc(e.name || e.message) +
       '）。检查浏览器相机权限；也可以用「拍照识别」或手输 ISBN。</span>';
   });
+}
+
+/* 扫码查找结果：多本同 ISBN 让用户点选；没找到说清老书没记 ISBN 的
+* 可能性，并给带 ISBN 入库的入口（只读状态先去设置令牌）。 */
+function renderScanResult(v) {
+  var isbn = cleanIsbn(v.isbn), type = v.type || 'physical';
+  var hits = findBooksByIsbn(state.data.books, isbn);
+  var h = '<button class="back" id="bk">‹ 回书架</button><h1>扫码查找</h1>' +
+    '<p class="small muted">ISBN ' + esc(isbn) + '</p>';
+  if (hits.length) {
+    h += '<div class="notice">架上有 ' + hits.length + ' 本这个 ISBN 的书，点一本看详情：</div>' +
+      '<div class="grid">' + hits.map(function (b) {
+        return '<button class="book" data-book="' + esc(b.id) + '">' + coverHtml(b) +
+          '<div class="t">' + esc(b.title || '（无书名）') + '</div>' +
+          '<div class="au">' + (b.type === 'ebook' ? '电子书' : '实体书') +
+          (b.author ? ' · ' + esc(b.author) : '') + '</div></button>';
+      }).join('') + '</div>';
+  } else {
+    h += '<div class="card"><h2>架上没有这本</h2>' +
+      '<p class="small muted">按 ISBN 没找到。提醒一句：架上老书大多没记 ISBN，' +
+      '扫不到不等于真没有——要是眼熟，先回书架搜书名确认；确定是新书再入库，' +
+      '查不到书目也能空书名直接保存，Muse 事后补全并查重合并。</p>' +
+      '<div class="actions">' + (canEdit()
+        ? '<button class="btn primary" id="sr-add">入库这本</button>'
+        : '<button class="btn primary" id="sr-settings">去设置令牌后入库</button>') +
+      '<button class="btn" id="sr-again">再扫一本</button></div>' +
+      '<p class="small" id="sr-msg"></p></div>';
+  }
+  app.innerHTML = h;
+  document.getElementById('bk').onclick = function () { go({ name: 'home' }); };
+  app.querySelectorAll('[data-book]').forEach(function (el) {
+    el.onclick = function () {
+      var b = findBook(+el.dataset.book);
+      if (b) state.tab = b.type === 'ebook' ? 'ebook' : 'physical';
+      go({ name: 'detail', id: +el.dataset.book });
+    };
+  });
+  var add = document.getElementById('sr-add'), set = document.getElementById('sr-settings'),
+      again = document.getElementById('sr-again');
+  if (add) add.onclick = function () { startIsbnBook(isbn, type, document.getElementById('sr-msg')); };
+  if (set) set.onclick = function () { go({ name: 'settings' }); };
+  if (again) again.onclick = function () { go({ name: 'scan', type: type, purpose: 'search' }); };
 }
 
 /* ============================ 导入电子书 ============================
