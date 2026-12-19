@@ -5,7 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../app.js');
-const books = require('../data.json').books;
+const books = require('../data.json').books.filter(b => b.type === 'physical'); // 真实计数按实体书166本，电子书另有条目
 const F = patch => Object.assign(C.emptyFilters(), patch || {});
 const n = f => C.filterBooks(books, f).length;
 
@@ -83,6 +83,9 @@ test('作者归一：去标记/译者、异写合并、合著拆开、不误合�
   assert.deepEqual(a('小仲马'), ['小仲马']);          // 不并进大仲马
   assert.deepEqual(a('村上龙'), ['村上龙']);          // 不并进村上春树
   assert.deepEqual(a('夏洛蒂·勃朗特'), ['夏洛蒂·勃朗特']);
+  assert.deepEqual(a('Franz Kafka, 卡夫卡'), ['卡夫卡']); // 中英双写同一人，只算一次
+  assert.deepEqual(a('伍绮诗, Celeste Ng'), ['伍绮诗']);
+  assert.equal(a('Tolstoy, Leo').length, 1);           // 纯拉丁姓,名不拆成两人
   assert.deepEqual(a('Adkins'), ['Adkins']);           // 含 dk 字母不是 DK
   assert.deepEqual(a(''), []);
   assert.deepEqual(C.normalizedAuthors({ author: '上海图书馆', authorKey: '拉封丹' }), ['拉封丹']);

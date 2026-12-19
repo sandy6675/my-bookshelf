@@ -903,6 +903,14 @@ function normalizedAuthors(b) {
     String(b.author || '').split(/[，；;|]/).forEach(function (seg) {
       seg = seg.trim();
       if (!seg) return;
+      // 中英双写同一人（如「Franz Kafka, 卡夫卡」）：英文逗号一侧中文一侧拉丁，
+      // 只留中文侧，否则整串查不到别名、会被算成另一个作者。
+      // 纯拉丁的「Tolstoy, Leo」不拆，仍是一个人。
+      var commaParts = seg.split(',');
+      if (commaParts.length === 2) {
+        var hasCjk = commaParts.map(function (p) { return /[\u4e00-\u9fff]/.test(p); });
+        if (hasCjk[0] !== hasCjk[1]) seg = commaParts[hasCjk[0] ? 0 : 1].trim();
+      }
       if (/(^|\s)(译|校|绘|注|评|审校|校译|校订|校注|插图|绘图|译注|注译|注释|评注)$/.test(seg)) return;
       if (/^(译者|校对|插图|绘图|注释)[:：]/.test(seg)) return;
       seg.replace(/\s*(著|编著|主编|编选|编写|编|作者|原著|撰)$/, '')
