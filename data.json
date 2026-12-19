@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T15:09:27.694140Z",
+  "updatedAt": "2026-12-19T23:23:29.292032Z",
   "books": [
     {
       "id": 1,
@@ -6692,6 +6692,45 @@
       "updatedAt": "2026-12-19T14:26:49.199077Z"
     },
     {
+      "id": 182,
+      "type": "ebook",
+      "title": "中华民族的自由女神——林昭罹难40年纪念文集",
+      "author": "钱理群、傅国涌、白桦等 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": 2008,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/中华民族的自由女神——林昭罹难40年纪念文集.pdf",
+      "locations": [
+        "电脑 · books/中华民族的自由女神——林昭罹难40年纪念文集.pdf"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "2008年网络E书，无出版社、无明确编者",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [
+        "林昭",
+        "纪念文集"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-19T14:21:11.618Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
       "id": 183,
       "type": "ebook",
       "title": "中国文学鉴赏辞典大系（套装共17部22册）",
@@ -6727,6 +6766,84 @@
       "readers": [
         "大人",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.618Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 184,
+      "type": "ebook",
+      "title": "中國的靈魂：後毛澤東時代的宗教復興",
+      "author": "[美]張彥（Ian Johnson）著，廖彥博 譯",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2019,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/中國的靈魂 (張彥).epub",
+      "locations": [
+        "电脑 · books/中國的靈魂 (張彥).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": false,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "宗教",
+        "当代中国"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-19T14:21:11.618Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 185,
+      "type": "ebook",
+      "title": "中華秩序：中原、世界帝國，與中國力量的本質",
+      "author": "[美]王飛凌 著，王飛凌、劉驥 譯",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2018,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/中華秩序：中原、世界帝國，與中國力量的本質 (王飛凌).epub",
+      "locations": [
+        "电脑 · books/中華秩序：中原、世界帝國，與中國力量的本質 (王飛凌).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": false,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "中国政治",
+        "世界秩序"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.618Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
@@ -6929,6 +7046,45 @@
       "readers": [
         "大人",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.618Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 194,
+      "type": "ebook",
+      "title": "古拉格群岛",
+      "author": "[俄]亚历山大·索尔仁尼琴 著，田大畏等 译",
+      "translator": "",
+      "publisher": "群众出版社",
+      "publishYear": 2013,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/古拉格群岛 (（俄）亚历山大·索尔仁尼琴).epub",
+      "locations": [
+        "电脑 · books/古拉格群岛 (（俄）亚历山大·索尔仁尼琴).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "2013疑电子版年份，纸本多版，ISBN留空",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "历史",
+      "tags": [
+        "苏联",
+        "劳改营"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.618Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
@@ -7365,6 +7521,44 @@
       "updatedAt": "2026-12-19T14:26:49.199077Z"
     },
     {
+      "id": 207,
+      "type": "ebook",
+      "title": "支那革命的真相：來自日本的視角與立場",
+      "author": "[日]北一輝 著，董炯明、王敬翔 譯",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2019,
+      "isbn": "9789578654808",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/支那革命的真相：來自日本的視角與立場 by 北一輝 董炯明, 王敬翔 [譯] (z-lib.org).epub",
+      "locations": [
+        "电脑 · books/支那革命的真相：來自日本的視角與立場 by 北一輝 董炯明, 王敬翔 [譯] (z-lib.org).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "原作1921《支那革命外史》",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "日本",
+      "era": "20世纪上半",
+      "category": "历史",
+      "tags": [
+        "辛亥革命"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-19T14:21:11.618Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
       "id": 208,
       "type": "ebook",
       "title": "木心全集（典藏套装十六册）",
@@ -7400,6 +7594,45 @@
       "readers": [
         "大人",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 209,
+      "type": "ebook",
+      "title": "朝鲜战争：李奇微回忆录",
+      "author": "[美]马修·邦克·李奇微 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/李奇微：朝鲜战争——李奇微回忆录.pdf",
+      "locations": [
+        "电脑 · books/李奇微：朝鲜战争——李奇微回忆录.pdf"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "1983军科版/2013新华版未定，待版权页",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "传记·回忆",
+      "tags": [
+        "朝鲜战争",
+        "军事回忆录"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.619Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
@@ -7481,6 +7714,45 @@
         "大人",
         "儿子可读",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 212,
+      "type": "ebook",
+      "title": "滿洲國：從高句麗、遼金、清帝國到20世紀，一部歷史和民族發明",
+      "author": "劉仲敬 著",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2019,
+      "isbn": "9789578654525",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/滿洲國.epub",
+      "locations": [
+        "电脑 · books/滿洲國.epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "原作者栏为垃圾信息，已更正",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "满洲",
+        "东亚史"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.619Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
@@ -7643,6 +7915,44 @@
       "updatedAt": "2026-12-19T14:26:49.199077Z"
     },
     {
+      "id": 217,
+      "type": "ebook",
+      "title": "盜賊史觀下的中國：從劉邦、朱元璋到毛澤東的盜賊皇帝史",
+      "author": "[日]高島俊男 著",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2017,
+      "isbn": "9789869457255",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/盜賊史觀下的中國：從劉邦、朱元璋到毛澤東的盜賊皇帝史 (高島俊男 [高島俊男]).epub",
+      "locations": [
+        "电脑 · books/盜賊史觀下的中國：從劉邦、朱元璋到毛澤東的盜賊皇帝史 (高島俊男 [高島俊男]).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "日本",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "中国史"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
       "id": 218,
       "type": "ebook",
       "title": "破碎的生活：普通德国人经历的20世纪",
@@ -7719,6 +8029,45 @@
         "大人",
         "儿子可读",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 221,
+      "type": "ebook",
+      "title": "秦晖著作集（套装共6册）",
+      "author": "秦晖 著",
+      "translator": "",
+      "publisher": "山西人民出版社",
+      "publishYear": 2020,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/秦晖著作集（套装共6册） by 秦晖 (z-lib.org).epub",
+      "locations": [
+        "电脑 · books/秦晖著作集（套装共6册） by 秦晖 (z-lib.org).epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": false,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "历史",
+      "tags": [
+        "中国史",
+        "合集"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.619Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
@@ -7922,6 +8271,123 @@
       "readers": [
         "大人",
         "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 227,
+      "type": "ebook",
+      "title": "解放的悲劇：中國革命史1945-1957",
+      "author": "[荷兰]馮客（Frank Dikötter）著，萧叶 譯",
+      "translator": "",
+      "publisher": "聯經出版事業股份有限公司",
+      "publishYear": 2018,
+      "isbn": "9789570850895",
+      "pages": null,
+      "cover": "covers/ebook-227-mxuidch83qmhbs.jpg",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/解放的悲劇：中國革命史1945-1957.epub",
+      "locations": [
+        "电脑 · books/解放的悲劇：中國革命史1945-1957.epub"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "荷兰",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "当代中国史",
+        "冯客三部曲"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 228,
+      "type": "ebook",
+      "title": "解讀中日全面戰爭",
+      "author": "[日]藤原彰 著，陳鵬仁 譯",
+      "translator": "",
+      "publisher": "水牛出版社",
+      "publishYear": 1996,
+      "isbn": "9789575995638",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/解讀中日全面戰爭 by 藤原彰 (z-lib.org).pdf",
+      "locations": [
+        "电脑 · books/解讀中日全面戰爭 by 藤原彰 (z-lib.org).pdf"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "日本",
+      "era": "20世纪下半",
+      "category": "历史",
+      "tags": [
+        "中日战争"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-19T14:21:11.619Z",
+      "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 229,
+      "type": "ebook",
+      "title": "躁動的帝國：從清帝國的普世主義，到中國的民族主義（全新修訂版）",
+      "author": "[挪威]文安立（Odd Arne Westad）著，林添貴 譯",
+      "translator": "",
+      "publisher": "八旗文化",
+      "publishYear": 2020,
+      "isbn": "9789578654914",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "本地导入（电脑）",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑 · books/躁動的帝國 （全新修訂版） (【美】文安立 Odd Arne Westad).mobi",
+      "locations": [
+        "电脑 · books/躁動的帝國 （全新修訂版） (【美】文安立 Odd Arne Westad).mobi"
+      ],
+      "format": "MOBI",
+      "status": "unread",
+      "rating": null,
+      "remark": "MOBI乱码据文件名核定",
+      "editionConfirmed": true,
+      "pendingEnrichment": false,
+      "notes": [],
+      "nationality": "挪威",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "中国对外关系",
+        "清史"
+      ],
+      "readers": [
+        "大人"
       ],
       "createdAt": "2026-12-19T14:21:11.619Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
