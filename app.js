@@ -332,8 +332,29 @@ return out;
 
 /* 文件名 → 书名猜测（去扩展名、去常见下载站尾巴） */
 function titleFromFilename(name) {
-return String(name || '').replace(/\.(epub|mobi|azw3|azw|pdf|txt)$/i, '')
+return String(name || '').replace(/\.(epub|mobi|azw3|azw|kfx|pdf|txt)$/i, '')
 .replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+/* Kindle KFX 是加密容器，不读、不解密文件内容：只认文件名。
+* Kindle 下载名常是「八十天环游地球(译文名著精选)_B0099MTWJK.kfx」，
+* 末尾 10 位是 ASIN（多为 B 开头，老书也可能是 ISBN-10 式数字）。
+* 书名连丛书括号一起保留（去重按规范化书名，Muse 补全时再清洗）；
+* 认不出 ASIN 时整名当书名。附属的 .sdr 文件夹（阅读进度/索引）不是书。 */
+function parseKfxFilename(name) {
+var s = String(name || '').replace(/\.kfx$/i, '');
+var m = s.match(/^(.*?)[_\-\s(\[]+(B[0-9A-Z]{9}|\d{9}[\dX])[)\]]?\s*$/i);
+if (m && m[1].trim()) return { title: titleFromFilename(m[1]), asin: m[2].toUpperCase() };
+return { title: titleFromFilename(s), asin: '' };
+}
+function isImportableBookFile(name, relPath) {
+if (/(^|\/)[^\/]*\.sdr(\/|$)/i.test(String(relPath || name || ''))) return false;
+return /\.(epub|mobi|azw3|azw|kfx|pdf)$/i.test(String(name || ''));
+}
+/* 把 KFX 的 ASIN 备注并进已有记录（已记过不重复加）。 */
+function mergeRemark(oldRemark, add) {
+var a = String(oldRemark || '').trim(), b = String(add || '').trim();
+if (!b || a.indexOf(b) >= 0) return a;
+return a ? a + '；' + b : b;
 }
 
 /* ==================== 纯逻辑：导入去重 ====================
@@ -397,6 +418,7 @@ if (!hit[k] && c[k]) hit[k] = c[k];
 });
 if (!hit.publishYear && c.publishYear) hit.publishYear = c.publishYear;
 if (!hit._coverBytes && c._coverBytes) { hit._coverBytes = c._coverBytes; hit._coverType = c._coverType;}
+hit.remark = mergeRemark(hit.remark, c.remark); // KFX 的 ASIN 备注别在同批合并时丢了
 hit.pendingEnrichment =!!(hit.pendingEnrichment && c.pendingEnrichment) ||!hit.isbn && hit.pendingEnrichment;
 hit._files = (hit._files || 1) + (c._files || 1);
 });
@@ -1053,7 +1075,8 @@ CONFIG: CONFIG, isbn13Valid: isbn13Valid, isbn10Valid: isbn10Valid,
 isbn10To13: isbn10To13, cleanIsbn: cleanIsbn, isBookEan: isBookEan,
 normalizeText: normalizeText, bookKey: bookKey, parseContainerXml: parseContainerXml,
 parseOpf: parseOpf, parseEpubBuffer: parseEpubBuffer, parseMobiBuffer: parseMobiBuffer,
-titleFromFilename: titleFromFilename, findMatch: findMatch,
+titleFromFilename: titleFromFilename, parseKfxFilename: parseKfxFilename,
+isImportableBookFile: isImportableBookFile, mergeRemark: mergeRemark, findMatch: findMatch,
 classifyImport: classifyImport, mergeBatch: mergeBatch,
 normalizeDuplicateText: dupNormalize, duplicateTitleForms: duplicateTitleForms,
 findDuplicateCandidates: findDuplicateCandidates,
@@ -2597,10 +2620,10 @@ function renderImport() {
   '<p class="small muted">位置会记到每本书上（如「BOOX · books/某某.epub」），同一本书多处有就合并成多处位置，不重复建书。</p>' +
   '<p class="small warn">百度网盘网页端不能这样扫：浏览器拿不到网盘里的文件。百度里的书先下载到电脑再从这里导入，或者把文件列表交给 Muse 处理。</p></div>' +
   '<div class="card"><h2>第二步：选文件</h2>' +
-  '<p class="small muted">认 EPUB / MOBI / AZW3 / AZW / PDF，其余文件忽略并计数。EPUB 能读出书名作者 ISBN 和封面；MOBI/AZW3 尽力读；PDF 先用文件名、标「待 Muse 补全」。</p>' +
+  '<p class="small muted">认 EPUB / MOBI / AZW3 / AZW / KFX / PDF，其余文件（含 Kindle 的 .sdr 附属文件夹）忽略并计数。EPUB 能读出书名作者 ISBN 和封面；MOBI/AZW3 尽力读；KFX 是 Kindle 加密格式，只认文件名里的书名和 ASIN、不读文件内容；PDF 先用文件名。KFX 和 PDF 都标「待 Muse 补全」。</p>' +
   '<div class="actions">' +
   '<label class="btn primary">选整个文件夹<input type="file" id="i-dir" webkitdirectory hidden></label>' +
-  '<label class="btn">多选文件<input type="file" id="i-files" multiple accept=".epub,.mobi,.azw3,.azw,.pdf" hidden></label></div>' +
+  '<label class="btn">多选文件<input type="file" id="i-files" multiple accept=".epub,.mobi,.azw3,.azw,.kfx,.pdf" hidden></label></div>' +
   '<div id="i-prog"></div></div><div id="i-preview"></div>';
   document.getElementById('bk').onclick = function () { go({ name: 'home' }); };
   var sel = document.getElementById('i-loc');
@@ -2625,7 +2648,7 @@ function renderImport() {
 
 function parseImportFiles(files, loc) {
   var prog = document.getElementById('i-prog');
-  var books = files.filter(function (f) { return /\.(epub|mobi|azw3|azw|pdf)$/i.test(f.name); });
+  var books = files.filter(function (f) { return isImportableBookFile(f.name, f.webkitRelativePath || f.name); });
   var ignored = files.length - books.length;
   var cands = [], failed = [];
   var i = 0;
@@ -2668,6 +2691,13 @@ function parseImportFiles(files, loc) {
         base._how = (m.mobi ? 'MOBI/EXTH 元数据' : 'PalmDB 名') + (m.isbn ? ' · ISBN ' + m.isbn : ' · 无 ISBN');
         return base;
       });
+    } else if (ext === 'KFX') { // Kindle 加密容器：不读文件内容，只认文件名书名+ASIN
+      var k = parseKfxFilename(file.name);
+      if (k.title) base.title = k.title;
+      if (k.asin) base.remark = mergeRemark(base.remark, 'Kindle ASIN：' + k.asin);
+      base.pendingEnrichment = true; base.editionConfirmed = false;
+      base._how = 'KFX 文件名' + (k.asin ? ' · ASIN ' + k.asin : ' · 无 ASIN') + ' · 无封面（待补全）';
+      p = Promise.resolve(base);
     } else { // PDF：不读正文，文件名 + 待补全
       base.pendingEnrichment = true; base.editionConfirmed = false;
       base._how = 'PDF 文件名（待补全）';
@@ -2851,6 +2881,7 @@ function doImport() {
           x.format = fmts.join('/');
           if (!x.cover && r._coverPath) x.cover = r._coverPath;
           if (!x.isbn && r.cand.isbn) x.isbn = r.cand.isbn;
+          x.remark = mergeRemark(x.remark, r.cand.remark); // KFX 撞上已有电子书，ASIN 也记进去
           x.updatedAt = nowIso();
         }
       });
