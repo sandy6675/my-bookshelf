@@ -811,9 +811,124 @@ var FILTER_PRESETS = [
   { id: 'dk', label: 'DK百科' }, { id: 'jianshang', label: '鉴赏辞典' },
   { id: 'toscan', label: '待扫码' }
 ];
-var FILTER_DIMS = ['category', 'nationality', 'era', 'tags', 'publisher'];
+/* 作者归一：author 字段常混着 [法] 标记、译者、朝代和异写
+ * （如「查尔斯·狄更斯 著，宋兆霖 译」「托尔斯泰列夫」「Gerald Durrell」）。
+ * 筛选/作者排序先过这里：去标记与译者等角色段，合著拆开，再查别名表。
+ * 维护办法：新异写往 AUTHOR_ALIASES 对应作者后面加一项即可；实在特殊
+ * 的一本书可在数据里写 authorKey（字符串或数组）直接指定归一作者。
+ * 大仲马/小仲马、村上春树/村上龙、勃朗特姐妹这类绝不合并。 */
+var AUTHOR_ALIASES = {
+  '狄更斯': ['查尔斯·狄更斯', 'Charles Dickens'],
+  '雨果': ['维克多·雨果', '维克托·雨果', 'Victor Hugo'],
+  '凡尔纳': ['儒勒·凡尔纳', '儒勒凡尔纳', 'Jules Verne'],
+  '大仲马': ['亚历山大·大仲马', 'Alexandre Dumas'],
+  '莫泊桑': ['居伊·德·莫泊桑', 'Guy de Maupassant'],
+  '巴尔扎克': ['奥诺雷·德·巴尔扎克'],
+  '福楼拜': ['居斯塔夫·福楼拜', '福罗拜'],
+  '加缪': ['阿尔贝·加缪', '阿贝尔·加缪', 'Albert Camus'],
+  '卢梭': ['让-雅克·卢梭', '让雅克·卢梭'],
+  '普希金': ['亚历山大·普希金', '亚历山大·谢尔盖耶维奇·普希金'],
+  '陀思妥耶夫斯基': ['费奥多尔·陀思妥耶夫斯基', '陀思妥也夫斯基', '杜思妥也夫斯基',
+    'Fyodor Dostoevsky'],
+  '托尔斯泰': ['列夫·托尔斯泰', '列夫·尼古拉耶维奇·托尔斯泰', '托尔斯泰列夫',
+    '列夫托尔斯泰', 'Leo Tolstoy', 'Lev Tolstoy'],
+  '屠格涅夫': ['伊万·屠格涅夫', '伊万·谢尔盖耶维奇·屠格涅夫', '伊凡·屠格涅夫'],
+  '果戈理': ['果戈里', '尼古拉·果戈理', '尼古拉·瓦西里耶维奇·果戈理'],
+  '契诃夫': ['安东·契诃夫', '安东·巴甫洛维奇·契诃夫'],
+  '维克托·阿斯塔菲耶夫': ['维克托阿斯塔菲耶夫', '阿斯塔菲耶夫'],
+  '托马斯·哈代': ['托马斯哈代', '哈代', 'Thomas Hardy'],
+  '多丽丝·莱辛': ['多丽丝莱辛', 'Doris Lessing'],
+  '杰拉尔德·达雷尔': ['杰拉德·达雷尔', '吉拉德·达雷尔', 'Gerald Durrell'],
+  '莎士比亚': ['威廉·莎士比亚', 'William Shakespeare'],
+  '简·奥斯丁': ['奥斯丁', '奥斯汀', '简·奥斯汀', 'Jane Austen'],
+  '弗吉尼亚·伍尔夫': ['弗吉尼亚伍尔芙', '伍尔芙', '伍尔夫', 'Virginia Woolf'],
+  '乔治·奥威尔': ['奥威尔', 'George Orwell'],
+  '柯南·道尔': ['阿瑟·柯南·道尔', 'Arthur Conan Doyle'],
+  '阿加莎·克里斯蒂': ['克里斯蒂', 'Agatha Christie'],
+  '肯·福莱特': ['肯福莱特', 'Ken Follett'],
+  '比尔·布莱森': ['比尔布莱森', 'Bill Bryson'],
+  '阿瑟·克拉克': ['亚瑟·克拉克', '阿瑟·查尔斯·克拉克', 'Arthur C. Clarke', 'Arthur Clarke'],
+  '茨威格': ['斯·茨威格', '斯蒂芬·茨威格', '史蒂芬·茨威格', 'Stefan Zweig'],
+  '卡夫卡': ['弗兰茨·卡夫卡', 'Franz Kafka'],
+  '歌德': ['约翰·沃尔夫冈·冯·歌德'],
+  '马克·吐温': ['马克吐温', 'Mark Twain'],
+  '海明威': ['欧内斯特·海明威', 'Ernest Hemingway'],
+  '菲茨杰拉德': ['弗司各特菲茨杰拉德', '弗·司各特·菲茨杰拉德', 'F. Scott Fitzgerald'],
+  '梭罗': ['亨利戴维梭罗', '亨利·戴维·梭罗', 'Henry David Thoreau'],
+  '梅尔维尔': ['赫尔曼梅尔维尔', '赫尔曼·梅尔维尔'],
+  '斯蒂芬·金': ['史蒂芬·金', 'Stephen King'],
+  '伍绮诗': ['Celeste Ng'],
+  '奥尔罕·帕慕克': ['奥尔罕帕慕克', '帕慕克', 'Orhan Pamuk'],
+  '博尔赫斯': ['豪尔赫·路易斯·博尔赫斯'],
+  '马尔克斯': ['加西亚·马尔克斯', '加夫列尔·加西亚·马尔克斯'],
+  '村上春树': ['Haruki Murakami'],
+  '但丁': ['但丁·阿利吉耶里'],
+  '薄迦丘': ['乔万尼薄迦丘', '乔万尼·薄迦丘'],
+  '蕾切尔·卡森': ['蕾切尔卡森', 'Rachel Carson']
+};
+var AUTHOR_ALIAS_LOOKUP = (function () {
+  var out = {};
+  function key(v) {
+    return String(v || '').toLowerCase().replace(/[\s·・•.\-—_\'’，,、\/()（）\[\]【】]/g, '');
+  }
+  Object.keys(AUTHOR_ALIASES).forEach(function (canon) {
+    out[key(canon)] = canon;
+    AUTHOR_ALIASES[canon].forEach(function (a) { out[key(a)] = canon; });
+  });
+  out._key = key;
+  return out;
+})();
+function canonicalAuthorName(name) {
+  var v = String(name || '').trim();
+  // 去掉开头的国籍/朝代标记，可叠：[法]、（清）、(俄)、【英】
+  while (/^(\[[^\]]+\]|（[^）]+）|\([^)]+\)|【[^】]+】)\s*/.test(v)) {
+    v = v.replace(/^(\[[^\]]+\]|（[^）]+）|\([^)]+\)|【[^】]+】)\s*/, '');
+  }
+  v = v.replace(/^(作者|原著|著者)[:：]\s*/, '')
+       .replace(/\s*(著|编著|主编|编选|编写|编|作者|原著|撰|等)$/, '')
+       .trim();
+  if (!v || /^(匿名|佚名|不详|无|unknown|anonymous)$/i.test(v)) return '';
+  if (/(^|[^A-Za-z])DK([^A-Za-z]|$)/i.test(v)) return 'DK'; // DK出版社/英国DK公司/编写组
+  if (/[\u4e00-\u9fff]/.test(v)) v = v.replace(/\s+/g, ''); // 中文名里空格多是排版
+  return AUTHOR_ALIAS_LOOKUP[AUTHOR_ALIAS_LOOKUP._key(v)] || v;
+}
+function normalizedAuthors(b) {
+  b = b || {};
+  var rawList;
+  if (b.authorKey != null && b.authorKey !== '') { // 数据里人工指定，优先
+    rawList = Array.isArray(b.authorKey) ? b.authorKey : [b.authorKey];
+  } else {
+    rawList = [];
+    // 只按中文逗号/分号分段（英文「Tolstoy, Leo」不拆）；译者校者等角色段整段丢
+    String(b.author || '').split(/[，；;|]/).forEach(function (seg) {
+      seg = seg.trim();
+      if (!seg) return;
+      if (/(^|\s)(译|校|绘|注|评|审校|校译|校订|校注|插图|绘图|译注|注译|注释|评注)$/.test(seg)) return;
+      if (/^(译者|校对|插图|绘图|注释)[:：]/.test(seg)) return;
+      seg.replace(/\s*(著|编著|主编|编选|编写|编|作者|原著|撰)$/, '')
+         .split(/[、\/／&＋+]|\s+和\s+/).forEach(function (n) { rawList.push(n); });
+    });
+  }
+  var out = [];
+  rawList.forEach(function (n) {
+    var c = canonicalAuthorName(n);
+    if (c && out.indexOf(c) < 0) out.push(c);
+  });
+  return out;
+}
+/* 某批书里至少 min 本的作者（合著各算一本），按本数降序、同数按名 */
+function authorsAtLeast(books, min) {
+  var counts = {};
+  (books || []).forEach(function (b) {
+    normalizedAuthors(b).forEach(function (a) { counts[a] = (counts[a] || 0) + 1; });
+  });
+  return Object.keys(counts).filter(function (a) { return counts[a] >= (min || 2); })
+    .sort(function (a, b) { return counts[b] - counts[a] || zhCmp(a, b); })
+    .map(function (a) { return { name: a, count: counts[a] }; });
+}
+var FILTER_DIMS = ['category', 'nationality', 'era', 'tags', 'publisher', 'author'];
 function emptyFilters() {
-  return { category: [], nationality: [], era: [], tags: [], publisher: [],
+  return { category: [], nationality: [], era: [], tags: [], publisher: [], author: [],
            origin: '', preset: '' };
 }
 function bookFacetValues(b, dim) {
@@ -823,6 +938,7 @@ function bookFacetValues(b, dim) {
   if (dim === 'era') return [b.era || '未标'];
   if (dim === 'publisher') return [b.publisher || '未标出版社'];
   if (dim === 'tags') return Array.isArray(b.tags) ? b.tags : [];
+  if (dim === 'author') return normalizedAuthors(b);
   return [];
 }
 function matchesPreset(b, id) {
@@ -884,9 +1000,10 @@ function sortBooks(list, sort) {
   function byTitle(a, b) { return zhCmp(a.title, b.title) || (+a.id || 0) - (+b.id || 0); }
   if (sort === 'title') out.sort(byTitle);
   else if (sort === 'author') out.sort(function (a, b) {
-    if (!a.author && b.author) return 1;
-    if (a.author && !b.author) return -1;
-    return zhCmp(a.author, b.author) || byTitle(a, b);
+    var aa = normalizedAuthors(a)[0] || '', bb = normalizedAuthors(b)[0] || '';
+    if (!aa && bb) return 1;
+    if (aa && !bb) return -1;
+    return zhCmp(aa, bb) || byTitle(a, b);
   });
   else if (sort === 'publishYear') out.sort(function (a, b) {
     var ya = a.publishYear == null ? -1 : +a.publishYear;
@@ -941,7 +1058,9 @@ CLASS_NATIONALITIES_MAJOR: CLASS_NATIONALITIES_MAJOR, CLASS_NATIONALITIES_OTHER:
 CLASS_TAGS_COMMON: CLASS_TAGS_COMMON, FILTER_PRESETS: FILTER_PRESETS,
 emptyFilters: emptyFilters, bookFacetValues: bookFacetValues, matchesPreset: matchesPreset,
 matchesFilters: matchesFilters, filterBooks: filterBooks, facetCounts: facetCounts,
-filtersActive: filtersActive, sortBooks: sortBooks, groupBooks: groupBooks
+filtersActive: filtersActive, sortBooks: sortBooks, groupBooks: groupBooks,
+AUTHOR_ALIASES: AUTHOR_ALIASES, canonicalAuthorName: canonicalAuthorName,
+normalizedAuthors: normalizedAuthors, authorsAtLeast: authorsAtLeast
 };
 if (typeof module!== 'undefined' && module.exports) module.exports = Core;
 root.BookshelfCore = Core;
@@ -1187,6 +1306,7 @@ function queryBooks() { // 当前页签 + 搜索文字；筛选计数以此为�
     if (!q) return true;
     return (b.title || '').toLowerCase().indexOf(q) >= 0 ||
       (b.author || '').toLowerCase().indexOf(q) >= 0 ||
+      normalizedAuthors(b).join(' ').toLowerCase().indexOf(q) >= 0 ||
       (b.translator || '').toLowerCase().indexOf(q) >= 0 ||
       (qIsbn && String(b.isbn || '').indexOf(qIsbn) >= 0);
   });
@@ -1261,7 +1381,16 @@ function filterPanelHtml(base) {
     var noOrigin = filterBooks(base, f, 'origin');
     var cn = noOrigin.filter(function (b) { return b.nationality === '中国'; }).length;
     var fr = noOrigin.filter(function (b) { return b.nationality && b.nationality !== '中国'; }).length;
-    body = '<h3>中国 / 外国</h3><div class="fchips">' +
+    // 作者：资格按本页签全量算（>=2 本），计数按其他已选条件重算；
+    // 这样组合筛选后计数可变 1，但作者不会因为跌破 2 就从名单消失
+    var authorCounts = facetCounts(base, f, 'author');
+    var authorVals = authorsAtLeast(tabBooks(), 2).map(function (a) { return a.name; });
+    f.author.forEach(function (v) { if (authorVals.indexOf(v) < 0) authorVals.push(v); });
+    var authorChips = authorVals.map(function (v) {
+      return fchip('author', v, authorCounts[v] || 0, f.author.indexOf(v) >= 0);
+    }).join('');
+    body = (authorChips ? '<h3>作者（2 本及以上）</h3><div class="fchips">' + authorChips + '</div>' : '') +
+      '<h3>中国 / 外国</h3><div class="fchips">' +
       (cn || f.origin === '中国' ? '<button type="button" class="fchip' + (f.origin === '中国' ? ' on' : '') +
         '" data-forigin="中国">中国<span class="n">' + cn + '</span></button>' : '') +
       (fr || f.origin === '外国' ? '<button type="button" class="fchip' + (f.origin === '外国' ? ' on' : '') +
@@ -1302,7 +1431,7 @@ function renderHome() {
     '<rect x="16" y="1" width="2" height="16"/><rect x="20" y="1" width="1" height="16"/>' +
     '<rect x="22.5" y="1" width="1.5" height="16"/></svg><span>扫码</span></button></div>';
   // 筛选条：点维度弹底部面板；预设一排横滑
-  var moreN = f.tags.length + f.publisher.length + (f.origin ? 1 : 0);
+  var moreN = f.tags.length + f.publisher.length + f.author.length + (f.origin ? 1 : 0);
   var sortOpt = SORT_OPTIONS.filter(function (o) { return o.id === state.sort; })[0] || SORT_OPTIONS[0];
   function dimBtn(panel, label, n) {
     return '<button type="button" class="fbtn' + (n ? ' on' : '') + '" data-panel="' + panel + '">' +
