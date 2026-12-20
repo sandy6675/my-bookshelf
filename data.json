@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T13:13:04.944934Z",
+  "updatedAt": "2026-12-20T13:14:49.622288Z",
   "books": [
     {
       "id": 1,
@@ -8698,44 +8698,6 @@
       "tags": [
         "巴尔干",
         "理想国译丛"
-      ],
-      "readers": [
-        "大人"
-      ],
-      "createdAt": "2026-12-20T13:13:04.944934Z",
-      "updatedAt": "2026-12-20T13:13:04.944934Z"
-    },
-    {
-      "id": 238,
-      "type": "ebook",
-      "title": "红花",
-      "author": "",
-      "translator": "",
-      "publisher": "",
-      "publishYear": null,
-      "isbn": "",
-      "pages": null,
-      "cover": "",
-      "coverUrl": "",
-      "source": "电脑文件列表截图",
-      "purchaseDate": "",
-      "purchasePriceYuan": null,
-      "location": "电脑",
-      "locations": [
-        "电脑"
-      ],
-      "format": "EPUB",
-      "status": "unread",
-      "rating": null,
-      "remark": "仅文件名无法确定：可能是渡边淳一《红花》，打开看目录（第一章磷火/冬子）再定｜待补全",
-      "editionConfirmed": false,
-      "pendingEnrichment": true,
-      "notes": [],
-      "nationality": "",
-      "era": "",
-      "category": "",
-      "tags": [
-        "待确认"
       ],
       "readers": [
         "大人"
