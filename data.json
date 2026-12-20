@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T23:23:29.292032Z",
+  "updatedAt": "2026-12-20T13:13:04.944934Z",
   "books": [
     {
       "id": 1,
@@ -8472,6 +8472,2079 @@
       ],
       "createdAt": "2026-12-19T14:21:11.619Z",
       "updatedAt": "2026-12-19T14:26:49.199077Z"
+    },
+    {
+      "id": 232,
+      "type": "ebook",
+      "title": "地图里的命运（Prisoners of Geography）导读与逐章中文概述",
+      "author": "[英]蒂姆·马歇尔 原著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "导读/概述版，非原书全文｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "地缘政治",
+        "导读"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 233,
+      "type": "ebook",
+      "title": "西藏生與死：雪域的民族主義",
+      "author": "[法]董尼德 著，蘇瑛憲 譯",
+      "translator": "",
+      "publisher": "时报文化",
+      "publishYear": 1994,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件名董尼德（截图初读童尼德）；与索甲仁波切《西藏生死書》不是一本",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "法国",
+      "era": "20世纪下半",
+      "category": "历史",
+      "tags": [
+        "西藏"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 234,
+      "type": "ebook",
+      "title": "耳语者：斯大林时代苏联的私人生活",
+      "author": "[英]奥兰多·费吉斯 著，毛俊杰 译",
+      "translator": "",
+      "publisher": "广西师范大学出版社",
+      "publishYear": 2014,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "可能亦在理想国译丛套装内，单本文件｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "苏联",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 235,
+      "type": "ebook",
+      "title": "故国曾在：我的巴勒斯坦人生",
+      "author": "[巴勒斯坦]萨里·努赛贝 著",
+      "translator": "",
+      "publisher": "当代世界出版社",
+      "publishYear": 2024,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "理想国译丛067｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "巴勒斯坦",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [
+        "巴勒斯坦",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 236,
+      "type": "ebook",
+      "title": "國家為什麼會失敗：權力、富裕與貧困的根源（諾貝爾獎紀念版）",
+      "author": "[美]達倫·艾塞默魯、詹姆斯·羅賓森 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "繁体版｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "政治经济"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 237,
+      "type": "ebook",
+      "title": "何故为敌：1941年一个巴尔干小镇的族群冲突、身份认同与历史记忆",
+      "author": "[美]马克斯·伯格霍尔兹 著，何其原 译",
+      "translator": "",
+      "publisher": "民主与建设出版社",
+      "publishYear": 2023,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "理想国译丛063｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "巴尔干",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 238,
+      "type": "ebook",
+      "title": "红花",
+      "author": "",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "仅文件名无法确定：可能是渡边淳一《红花》，打开看目录（第一章磷火/冬子）再定｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "",
+      "category": "",
+      "tags": [
+        "待确认"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 239,
+      "type": "ebook",
+      "title": "毁灭与重生：二战后欧洲文明的重建",
+      "author": "[美]保罗·贝茨 著，陈超 译",
+      "translator": "",
+      "publisher": "民主与建设出版社",
+      "publishYear": 2024,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "中文版标[英]，作者实为美国人｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "欧洲史",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 240,
+      "type": "ebook",
+      "title": "經驗饑荒：自然環境、社會機制和中國農民的生與死（1958-1961）",
+      "author": "陳意新 著",
+      "translator": "",
+      "publisher": "香港中文大學出版社",
+      "publishYear": 2025,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "作者国籍待确认｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "当代中国史"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 241,
+      "type": "ebook",
+      "title": "1959拉萨",
+      "author": "李江琳 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "西藏"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 242,
+      "type": "ebook",
+      "title": "連結：從石器時代到AI紀元",
+      "author": "[以色列]哈拉瑞 著，林俊宏 譯",
+      "translator": "",
+      "publisher": "天下文化",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "Nexus繁体版，初版/增订版待看版权页｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "以色列",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "信息网络",
+        "AI"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 243,
+      "type": "ebook",
+      "title": "毛泽东的大饥荒：1958-1962的中国浩劫史",
+      "author": "[荷兰]冯客 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "荷兰",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "当代中国史"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 244,
+      "type": "ebook",
+      "title": "娜塔莎之舞：俄罗斯文化史",
+      "author": "[英]奥兰多·费吉斯 著",
+      "translator": "",
+      "publisher": "广西师范大学出版社",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "可能亦在理想国套装内，单本文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "俄国史",
+        "文化史",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 245,
+      "type": "ebook",
+      "title": "牛津欧洲史",
+      "author": "多位作者 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "具体套装版本/册数待看文件内册名｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "欧洲史",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 246,
+      "type": "ebook",
+      "title": "牛津通识读本百本纪念套装（共100册）",
+      "author": "多位作者 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "跨年代选本",
+      "category": "社会·文化·教育",
+      "tags": [
+        "通识",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 247,
+      "type": "ebook",
+      "title": "企鹅口袋书系列·伟大的思想系列（中英双语版，全6辑共48册）",
+      "author": "多位作者 著",
+      "translator": "",
+      "publisher": "中译出版社",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "48册为电子包口径｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "跨年代选本",
+      "category": "哲学·思想",
+      "tags": [
+        "双语",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 248,
+      "type": "ebook",
+      "title": "人類大歷史：從野獸到扮演上帝",
+      "author": "[以色列]哈拉瑞 著",
+      "translator": "",
+      "publisher": "天下文化",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "Sapiens繁体版；与架上知识漫画版不同｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "以色列",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "人类史"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 249,
+      "type": "ebook",
+      "title": "人類大命運",
+      "author": "[以色列]哈拉瑞 著",
+      "translator": "",
+      "publisher": "天下文化",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "Homo Deus繁体版｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "以色列",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "未来"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 250,
+      "type": "ebook",
+      "title": "身份政治：对尊严与认同的渴求",
+      "author": "[美]弗朗西斯·福山 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "可能亦在理想国32册套装内，单本文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "政治",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 251,
+      "type": "ebook",
+      "title": "事实感（Factfulness）导读与逐章中文概述",
+      "author": "[瑞典]汉斯·罗斯林 原著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "导读/概述版，非原书全文｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "瑞典",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "导读"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 252,
+      "type": "ebook",
+      "title": "外研社百科通识文库",
+      "author": "多位作者 著",
+      "translator": "",
+      "publisher": "外语教学与研究出版社",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "电子套装册数待定｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "跨年代选本",
+      "category": "社会·文化·教育",
+      "tags": [
+        "通识",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 253,
+      "type": "ebook",
+      "title": "西藏笔记（扫描版）",
+      "author": "唯色 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "西藏"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 254,
+      "type": "ebook",
+      "title": "文化大革命：人民的历史1962-1976",
+      "author": "[荷兰]冯客 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "荷兰",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "当代中国史"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 255,
+      "type": "ebook",
+      "title": "文明的故事（全11卷，套装共15册）",
+      "author": "[美]威尔·杜兰特、阿里尔·杜兰特 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "20世纪下半",
+      "category": "历史",
+      "tags": [
+        "文明史",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 256,
+      "type": "ebook",
+      "title": "第二性（扫描版）",
+      "author": "[法]西蒙娜·德·波伏瓦 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件名作西蒙·波娃；版次待版权页｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "法国",
+      "era": "20世纪上半",
+      "category": "哲学·思想",
+      "tags": [
+        "女性主义"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 257,
+      "type": "ebook",
+      "title": "伊凡·杰尼索维奇的一天",
+      "author": "[俄]索尔仁尼琴 著，斯人 译",
+      "translator": "",
+      "publisher": "作家出版社",
+      "publishYear": 1963,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 258,
+      "type": "ebook",
+      "title": "与屠刀为邻：幸存者、刽子手与卢旺达大屠杀的记忆",
+      "author": "[法]让·哈茨菲尔德 著",
+      "translator": "",
+      "publisher": "北京日报出版社",
+      "publishYear": 2022,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "理想国译丛053｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "法国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "卢旺达",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 259,
+      "type": "ebook",
+      "title": "最底层的十亿人：贫穷国家为何失败？",
+      "author": "[英]保罗·科利尔 著，张羽 译",
+      "translator": "",
+      "publisher": "上海三联书店",
+      "publishYear": 2022,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "理想国译丛058｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "贫困",
+        "理想国译丛"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 260,
+      "type": "ebook",
+      "title": "藏在地理中的历史学（套装共3册）",
+      "author": "林肯·佩恩、杰里·布罗顿、詹姆斯·费尔格里夫 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "含《海洋与文明》《十二幅地图中的世界史》《地理与世界霸权》｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "跨年代选本",
+      "category": "历史",
+      "tags": [
+        "地理",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 261,
+      "type": "ebook",
+      "title": "村上春树精选杂文集",
+      "author": "[日]村上春树 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "与架上村上作品集21册可能部分重叠，单本文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "日本",
+      "era": "跨年代选本",
+      "category": "外国文学",
+      "tags": [
+        "杂文",
+        "随笔"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 262,
+      "type": "ebook",
+      "title": "到大地尽头",
+      "author": "[以色列]大卫·格罗斯曼 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "以色列",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说",
+        "反战"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 263,
+      "type": "ebook",
+      "title": "繁花（插图版）",
+      "author": "金宇澄 著",
+      "translator": "",
+      "publisher": "上海文艺出版社",
+      "publishYear": 2013,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件标V1.1｜待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 264,
+      "type": "ebook",
+      "title": "看见",
+      "author": "柴静 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [
+        "新闻",
+        "回忆"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 265,
+      "type": "ebook",
+      "title": "旅美书简",
+      "author": "[波兰]亨利克·显克维奇 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "波兰",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "游记",
+        "书简"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 266,
+      "type": "ebook",
+      "title": "明朝那些事儿",
+      "author": "当年明月 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "明史",
+        "通俗历史"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 267,
+      "type": "ebook",
+      "title": "恰尔德·哈洛尔德游记",
+      "author": "[英]拜伦 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "诗歌",
+        "文学纪念碑"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 268,
+      "type": "ebook",
+      "title": "囚徒健身全集（共4册）",
+      "author": "[美]保罗·威德 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "美国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "健身",
+        "套装"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 269,
+      "type": "ebook",
+      "title": "萨哈林旅行记",
+      "author": "[俄]契诃夫 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "游记"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 270,
+      "type": "ebook",
+      "title": "三体全集",
+      "author": "刘慈欣 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "与实体三体部分重合｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "科幻",
+        "小说",
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 271,
+      "type": "ebook",
+      "title": "少年来了",
+      "author": "[韩]韩江 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件名标2018，版次待版权页｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "韩国",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 272,
+      "type": "ebook",
+      "title": "生活与命运",
+      "author": "[俄]瓦西里·格罗斯曼 著，力冈 译",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "俄国",
+      "era": "20世纪下半",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 273,
+      "type": "ebook",
+      "title": "时间之书：余世存说二十四节气",
+      "author": "余世存 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "社会·文化·教育",
+      "tags": [
+        "节气"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 274,
+      "type": "ebook",
+      "title": "外文大家小藏本（全17册）",
+      "author": "多位作者 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "具体册目待看文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "",
+      "era": "跨年代选本",
+      "category": "外国文学",
+      "tags": [
+        "套装"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 275,
+      "type": "ebook",
+      "title": "瘟疫年纪事",
+      "author": "[英]丹尼尔·笛福 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "近世（1500–1799）",
+      "category": "外国文学",
+      "tags": [
+        "小说",
+        "译文经典"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 276,
+      "type": "ebook",
+      "title": "陀思妥耶夫斯基中短篇小说选",
+      "author": "[俄]陀思妥耶夫斯基 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件名带文学名著｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "俄国",
+      "era": "19世纪",
+      "category": "外国文学",
+      "tags": [
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 277,
+      "type": "ebook",
+      "title": "乌克兰悲歌：马里乌波尔三部曲",
+      "author": "[德]娜塔莎·沃丁 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "德国",
+      "era": "21世纪",
+      "category": "传记·回忆",
+      "tags": [
+        "乌克兰",
+        "家族史"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 278,
+      "type": "ebook",
+      "title": "西蒙·蒙蒂菲奥里作品（耶路撒冷三千年、大人物的世界史、青年斯大林）",
+      "author": "[英]西蒙·塞巴格·蒙蒂菲奥里 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "三部合集文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "21世纪",
+      "category": "历史",
+      "tags": [
+        "套装",
+        "世界史"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 279,
+      "type": "ebook",
+      "title": "严歌苓作品系列三部曲",
+      "author": "严歌苓 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "具体三部待看文件｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "中国现当代文学",
+      "tags": [
+        "小说",
+        "套装"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 280,
+      "type": "ebook",
+      "title": "一间自己的房间",
+      "author": "[英]弗吉尼亚·伍尔夫 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "英国",
+      "era": "20世纪上半",
+      "category": "外国文学",
+      "tags": [
+        "随笔",
+        "女性主义"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 281,
+      "type": "ebook",
+      "title": "悠悠岁月",
+      "author": "[法]安妮·埃尔诺 著，吴岳添 译",
+      "translator": "",
+      "publisher": "人民文学出版社",
+      "publishYear": 2009,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "PDF",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全ISBN",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "法国",
+      "era": "21世纪",
+      "category": "外国文学",
+      "tags": [
+        "自传",
+        "小说"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 282,
+      "type": "ebook",
+      "title": "张爱玲全集",
+      "author": "张爱玲 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "文件名标精美排版最终版｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "跨年代选本",
+      "category": "中国现当代文学",
+      "tags": [
+        "全集",
+        "小说"
+      ],
+      "readers": [
+        "大人",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 283,
+      "type": "ebook",
+      "title": "章詒和散文集：句句都是斷腸聲",
+      "author": "章诒和 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "中国现当代文学",
+      "tags": [
+        "散文"
+      ],
+      "readers": [
+        "大人"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
+    },
+    {
+      "id": 284,
+      "type": "ebook",
+      "title": "哲学家们都干了些什么",
+      "author": "林欣浩 著",
+      "translator": "",
+      "publisher": "",
+      "publishYear": null,
+      "isbn": "",
+      "pages": null,
+      "cover": "",
+      "coverUrl": "",
+      "source": "电脑文件列表截图",
+      "purchaseDate": "",
+      "purchasePriceYuan": null,
+      "location": "电脑",
+      "locations": [
+        "电脑"
+      ],
+      "format": "EPUB",
+      "status": "unread",
+      "rating": null,
+      "remark": "版次待版权页｜待补全",
+      "editionConfirmed": false,
+      "pendingEnrichment": true,
+      "notes": [],
+      "nationality": "中国",
+      "era": "21世纪",
+      "category": "哲学·思想",
+      "tags": [
+        "哲学史",
+        "通识"
+      ],
+      "readers": [
+        "大人",
+        "儿子可读",
+        "女儿可读"
+      ],
+      "createdAt": "2026-12-20T13:13:04.944934Z",
+      "updatedAt": "2026-12-20T13:13:04.944934Z"
     }
   ]
 }
