@@ -1272,9 +1272,9 @@ function coverHtml(b, cls) {
 var _coverBundle = null;
 function loadCoverBundle() {
   if (!_coverBundle) {
-    _coverBundle = fetch('assets/covers.b64.json').then(function (r) {
-      return r.ok ? r.json() : {};
-    }).catch(function () { return {}; });
+    _coverBundle = Promise.all(['assets/covers.b64.json', 'assets/covers-ebooks.b64.json'].map(function (u) {
+      return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    })).then(function (parts) { return Object.assign({}, parts[0], parts[1]); });
   }
   return _coverBundle;
 }
